@@ -189,7 +189,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
   <div class="wrap order">
     <div class="ohead">
       <h2>Pide tu app</h2>
-      <p>Llena los datos y copia el mensaje. Te respondo con la confirmación y la fecha de entrega.</p>
+      <p>Llena los datos y envíame el mensaje por WhatsApp, o cópialo. Te respondo con la confirmación y la fecha de entrega.</p>
       <p class="small">Los datos ya escritos son un ejemplo; cámbialos por los tuyos.</p>
     </div>
     <form id="f" class="form">
@@ -209,8 +209,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
       <p id="t-aviso" class="aviso"></p>
       <pre id="t-msg"></pre>
       <div class="acts">
-        <button id="copiar" class="btn" type="button">Copiar mensaje</button>
-        <a id="wa" class="btn ghost" hidden>Enviar por WhatsApp</a>
+        <a id="wa" class="btn" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+        <button id="copiar" class="btn ghost" type="button">Copiar mensaje</button>
       </div>
       <p id="t-contacto" class="contacto" hidden></p>
     </div>
@@ -228,7 +228,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
 
 <script>
 {
-  const CONTACTO = { whatsapp: '', instagram: '' };
+  const CONTACTO = { whatsapp: '+1 (809) 292-3027', instagram: '' };
   const PAQUETES = [
     { id: 'basico', nombre: 'Básico', precio: 1500, max: 40, temas: 2, niveles: 2, marca: false, cambios: '1 ronda', entrega: 2 },
     { id: 'estandar', nombre: 'Estándar', precio: 3000, max: 100, temas: 3, niveles: 3, marca: true, cambios: '2 rondas', entrega: 4, recomendado: true },

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de lanzamiento Tu Web Ya</title>
+<meta name="claude:search" content="Kit de lanzamiento de Tu Web Ya para conseguir los primeros clientes de un servicio de apps y páginas a la medida. Plan de 14 días con casillas y contador de mensajes, conversaciones y clientes; textos listos para copiar para WhatsApp, grupos, estados, Instagram y Facebook; anuncio de Fiverr en inglés con español, paquetes, etiquetas y preguntas frecuentes; respuestas rápidas a clientes; imágenes para Fiverr, post y estado. Diseño carbón y ámbar. También: marketing, ventas, freelance, gig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a coach handing over a ready kit: plain Spanish, short, concrete
+   IDEA the kit is a set of copy-ready cards; everything else steers to them
+   COLOUR Tu Web Ya brand: charcoal #1E2430, off-white #F7F7F5, amber #F59E0B
+   TYPE Space Grotesk 700 + Inter, as in the brand
+   LAYOUT one column of sections under a sticky chip nav; cards go two-up on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F5,#12161d);--paper:light-dark(#ffffff,#1a1f29);--ink:light-dark(#1E2430,#EEEEEA);--muted:light-dark(#596070,#a5abb7);--line:light-dark(rgba(30,36,48,.13),rgba(247,247,245,.13));--amber:#F59E0B;--amber-ink:light-dark(#92400E,#FBBF24);--band:light-dark(#1E2430,#0b0e13);--off:#F7F7F5;--well:light-dark(#F3F3F0,#141821)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:18px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.dark{background:var(--band);color:var(--off)}
+.sub{color:var(--muted);margin-top:10px;max-width:46em}
+.dark .sub{color:rgba(247,247,245,.74)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--amber);background:var(--amber);color:#1E2430;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#fbb73a}
+.btn.done{background:#22C55E;border-color:#22C55E}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 "Space Grotesk",Inter,sans-serif}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--amber);color:#1E2430;font:700 18px/1 "Space Grotesk",sans-serif}
+
+/* barra de navegación */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line)}
+.nav a:hover{border-color:var(--amber)}
+@media (max-width:720px){.topin{flex-direction:column;align-items:stretch;gap:8px}.nav{margin:0 calc(-1 * max(5vw,16px));padding:0 max(5vw,16px)}}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:18px;color:rgba(247,247,245,.8);margin-top:16px;max-width:30em}
+.tally{background:rgba(247,247,245,.06);border:1px solid rgba(247,247,245,.14);border-radius:16px;padding:20px;display:grid;gap:14px}
+.tally h2{font-size:18px}
+.tally p{font-size:14px;color:rgba(247,247,245,.7)}
+.count{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:10px}
+.count b{font:700 26px/1 "Space Grotesk",sans-serif;min-width:2ch;text-align:center;color:var(--amber)}
+.count button{width:40px;height:40px;border-radius:10px;border:1.5px solid rgba(247,247,245,.3);background:transparent;color:var(--off);font:600 20px/1 Inter,sans-serif;cursor:pointer}
+.count button:hover{border-color:var(--amber)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+
+/* secciones */
+.head{display:grid;gap:4px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.card .use{font-size:14px;color:var(--muted);margin-top:-6px}
+.text{white-space:pre-wrap;font:15px/1.6 Inter,system-ui,sans-serif;margin:0;padding:14px 16px;background:var(--well);border-radius:10px;overflow-wrap:anywhere}
+mark{background:color-mix(in srgb,var(--amber) 32%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.meter{font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter.over{color:#DC2626}
+.tip{font-size:14.5px;color:var(--muted);border-left:3px solid var(--amber);padding-left:12px}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.day h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.day h3 small{font:600 13px Inter,sans-serif;color:var(--amber-ink)}
+.day ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.day label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;cursor:pointer;font-size:15px;line-height:1.45}
+.day input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--amber)}
+.day input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.goal{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:600}
+.bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+
+/* fiverr */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:22px}
+.note{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:12px;padding:16px;display:grid;gap:4px;font-size:15px}
+.note b{font-family:"Space Grotesk",sans-serif;font-size:16.5px}
+.fields{display:grid;gap:18px}
+.es{font-size:14px;color:var(--muted)}
+.es::before{content:"En español: ";font-weight:600}
+.pre{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags button{border:1.5px solid var(--line);background:var(--well);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.tags button:hover{border-color:var(--amber)}
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.pkg{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.pkg .tier{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--amber-ink)}
+.pkg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14.5px}
+.pkg dt{color:var(--muted)}
+.pkg dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.qa{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.qa:first-of-type{border-top:0;padding-top:0}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row .text{flex:1}
+.row .btn{min-height:38px;padding:6px 12px;font-size:14px}
+
+/* imágenes */
+.shots{display:grid;grid-template-columns:1.5fr 1fr .75fr;gap:18px;align-items:start}
+.shots figure{margin:0;display:grid;gap:10px}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.shots figcaption{font-size:14.5px;color:var(--muted)}
+.shots figcaption b{color:var(--ink);display:block;font-size:15.5px}
+@media (max-width:820px){.shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1E2430;color:#F7F7F5;padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30;max-width:min(92vw,440px);text-align:center}
+.foot{padding:26px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <span class="logo"><span class="mark">W</span>Kit de lanzamiento</span>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#plan">Plan</a><a href="#whatsapp">WhatsApp</a><a href="#redes">Redes</a><a href="#fiverr">Fiverr</a><a href="#respuestas">Respuestas</a><a href="#imagenes">Imágenes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band dark">
+  <div class="wrap hero">
+    <div>
+      <h1>Tus primeros clientes, en 14 días</h1>
+      <p class="lede">Aquí tienes todo listo: los mensajes para WhatsApp y redes, tu anuncio de Fiverr, respuestas para cuando te pregunten y las imágenes. Solo copia, pega y envía.</p>
+    </div>
+    <div class="tally" aria-labelledby="t-tit">
+      <h2 id="t-tit">Tu avance</h2>
+      <div id="counts"></div>
+      <p>Se guarda en este navegador. Súmale uno cada vez que pase.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="head"><h2>Plan de 14 días</h2><p class="sub">Marca cada paso cuando lo hagas. Los textos que necesitas están más abajo.</p></div>
+    <div class="plan" id="plan-list"></div>
+    <div class="goal"><span id="goal-txt"></span><span class="bar" aria-hidden="true"><i id="goal-bar"></i></span></div>
+  </div>
+</section>
+
+<section class="band" id="whatsapp" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Mensajes para WhatsApp</h2><p class="sub">Lo que está <mark>[entre corchetes]</mark> lo cambias tú antes de enviar. El enlace de tu portafolio ya va incluido.</p></div>
+    <div class="grid" data-list="whatsapp"></div>
+  </div>
+</section>
+
+<section class="band" id="redes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Instagram y Facebook</h2><p class="sub">Publica el texto con la imagen cuadrada. En grupos de Facebook usa el mensaje para grupos de WhatsApp.</p></div>
+    <div class="grid" data-list="redes"></div>
+  </div>
+</section>
+
+<section class="band" id="fiverr" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Tu anuncio de Fiverr</h2><p class="sub">Cada campo va en el mismo orden en que Fiverr lo pide. Debajo de cada uno te explico qué dice.</p></div>
+    <div class="notes">
+      <div class="note"><b>En inglés, con español al lado</b>Fiverr exige que el anuncio esté en inglés, pero deja añadir otro idioma. Por eso al final va un párrafo en español.</div>
+      <div class="note"><b>Sin tu número ni tu correo</b>Fiverr quita los anuncios que muestran datos de contacto o llevan al cliente fuera de Fiverr. Todo se habla por su chat.</div>
+      <div class="note"><b>Fiverr se queda con el 20%</b><span id="fee"></span></div>
+    </div>
+    <div class="fields" id="fiverr-fields"></div>
+  </div>
+</section>
+
+<section class="band" id="respuestas" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Respuestas rápidas</h2><p class="sub">Lo que casi todos preguntan antes de decir que sí. Responde el mismo día.</p></div>
+    <div class="grid" data-list="respuestas"></div>
+  </div>
+</section>
+
+<section class="band" id="imagenes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Imágenes para publicar</h2><p class="sub">En el teléfono, mantén presionada una imagen para guardarla. Usan una captura real de Agenda Ya.</p></div>
+    <div class="shots">
+      <figure><img src="img/fiverr.png" alt="Imagen para Fiverr: Custom web apps and websites, built around your idea, con la app Agenda Ya" width="1280" height="769"><figcaption><b>Fiverr · 1280 × 769</b>La imagen principal de tu anuncio. No lleva datos de contacto, como pide Fiverr.</figcaption></figure>
+      <figure><img src="img/post.png" alt="Post: ¿Tienes una idea? Te creo la app. Desde RD$4,200" width="1080" height="1350"><figcaption><b>Post · 1080 × 1350</b>Instagram y Facebook.</figcaption></figure>
+      <figure><img src="img/estado.png" alt="Estado: ¿Tienes una idea? Te creo la app. Escríbeme y cuéntame tu idea" width="1080" height="1920"><figcaption><b>Estado · 1080 × 1920</b>Estados de WhatsApp e historias.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Kit de lanzamiento · Tu Web Ya · 2026</div></footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* Todo lo que cambia (enlace, precios, oferta) está aquí, en un solo lugar. */
+const C = {
+  link: 'https://claude.ai/artifact/3gbi1AYe1ugJeTv7iWVNPN',
+  correo: 'TuWebYa@gmail.com',
+  whatsapp: '809-292-3027',
+  oferta: '20% de descuento',
+  precios: ['RD$4,200', 'RD$8,400', 'RD$16,800'],
+  usd: [70, 140, 280],
+};
+
+const PLAN = [
+  { dia: 'Día 1', sub: 'Prepara', pasos: [
+    ['p1', 'Comparte tu portafolio como público en claude.ai, y también los 6 proyectos que siguen privados.'],
+    ['p3', 'Pon el nombre y la foto de Tu Web Ya en tu WhatsApp del negocio (809-292-3027). WhatsApp Business es gratis y te separa los clientes.'],
+    ['p2', 'Abre tu portafolio en el teléfono y prueba el botón de WhatsApp: el mensaje debe llegarte a ese número.'],
+  ]},
+  { dia: 'Día 2', sub: 'Avisa', pasos: [
+    ['p4', 'Sube el estado con la imagen vertical.'],
+    ['p5', 'Publica el post en Instagram y Facebook, con el enlace en tu perfil.'],
+    ['p6', 'Envía el mensaje a 20 conocidos, uno por uno (no en lista de difusión).'],
+  ]},
+  { dia: 'Días 3 y 4', sub: 'Abre puertas', pasos: [
+    ['p7', 'Publica en 3 a 5 grupos de WhatsApp o Facebook. Si el grupo tiene reglas, pide permiso al administrador.'],
+    ['p8', 'Crea tu anuncio en Fiverr con los textos de este kit.'],
+  ]},
+  { dia: 'Días 5 al 10', sub: 'Busca', pasos: [
+    ['p9', 'Escribe o visita a 3 negocios por día con el mensaje para negocios.'],
+    ['p10', 'A los 3 días, manda el seguimiento a quien no respondió. Solo una vez.'],
+    ['p11', 'Responde cada mensaje el mismo día, con las respuestas rápidas.'],
+  ]},
+  { dia: 'Días 11 al 14', sub: 'Cierra', pasos: [
+    ['p12', 'Vuelve a subir el estado y el post.'],
+    ['p13', 'Cuando un cliente diga que sí, pásame su idea y la construimos juntos.'],
+    ['p14', 'Al entregar, pídele una reseña y permiso para mostrar su proyecto en tu portafolio.'],
+  ]},
+];
+
+const TEXTOS = {
+  whatsapp: [
+    { t: 'A tus conocidos', use: 'Uno por uno, a familia, amigos y compañeros. Es la forma más rápida de conseguir el primer cliente.', txt:
+`¡Hola, [nombre]! Te cuento que empecé un proyecto: creo apps y páginas web a la medida, para negocios, estudios o lo que la persona necesite.
+
+Aquí puedes ver lo que he hecho, y hasta probar dos de las apps: {LINK}
+
+Si tú o alguien que conozcas necesita algo así, me ayudarías mucho pasándole mi número. ¡Gracias!` },
+    { t: 'Para grupos', use: 'Grupos de la universidad, del barrio o de emprendedores. También sirve para grupos de Facebook.', txt:
+`💡 ¿Tienes una idea para una app o una página web?
+
+Te la creo a la medida:
+• Para tu negocio: ventas, fiados, citas, pedidos, inventario
+• Para estudiar: trivias y repasos de cualquier materia
+• O lo que se te ocurra: si se puede hacer, lo hacemos
+
+✅ Funciona en el celular
+✅ Ves el avance y pides cambios antes de la entrega
+💰 Desde {P1}. Mis 3 primeros clientes tienen {OFERTA}
+
+Mira mis proyectos: {LINK}
+Escríbeme y cuéntame tu idea, sin compromiso: 📱 {WA}` },
+    { t: 'Estado de WhatsApp', use: 'Súbelo con la imagen vertical y pega este texto como descripción.', txt:
+`¿Tienes una idea? Te creo la app 📲 Para tu negocio, tus estudios o lo que necesites. Desde {P1}. Mira mis proyectos: {LINK}` },
+    { t: 'A un negocio', use: 'Para el dueño de un colmado, salón, restaurante o tienda. Cambia la idea según lo que viste en su negocio.', txt:
+`Buenas, [nombre]. Soy [tu nombre], de Tu Web Ya. Se me ocurrió que una app sencilla le podría ayudar en [nombre del negocio] a [llevar los fiados / recibir pedidos / agendar citas].
+
+Hice una para una barbería; puede probarla aquí: {LINK}
+
+Si le interesa, le preparo una propuesta para su negocio, sin costo, y usted decide.` },
+    { t: 'Seguimiento', use: 'Tres días después, solo a quien no respondió. Una sola vez.', txt:
+`Hola, [nombre]. ¿Pudo ver los proyectos? Si quiere, le preparo una propuesta rápida para [nombre del negocio], sin compromiso.` },
+  ],
+  redes: [
+    { t: 'Post de Instagram y Facebook', use: 'Con la imagen cuadrada. En Instagram los enlaces del texto no abren, por eso va en tu perfil.', txt:
+`¿Tienes una idea y no sabes cómo hacerla realidad? Yo te creo la app o la página web. 📲
+
+Para tu negocio: ventas, fiados, citas, pedidos, inventario.
+Para estudiar: trivias y repasos de cualquier materia.
+Y para lo que se te ocurra: si se puede hacer, lo hacemos.
+
+💰 Desde {P1}
+🎁 Mis 3 primeros clientes tienen {OFERTA}
+
+Mira mis proyectos en el enlace de mi perfil y escríbeme por mensaje o al WhatsApp 📱 {WA}
+
+#emprendedoresRD #RepublicaDominicana #SanPedroDeMacoris #paginaweb #apps` },
+    { t: 'Biografía del perfil', use: 'En Instagram y Facebook. Pon el enlace de tu portafolio en el campo de sitio web.', txt:
+`Tu Web Ya · Apps y páginas web a la medida 📲
+Para tu negocio, tus estudios o lo que imagines
+📱 WhatsApp {WA}
+✉️ {CORREO}
+👇 Mira mis proyectos` },
+  ],
+  respuestas: [
+    { t: '¿Cuánto cuesta?', txt: `Depende de lo que necesites. Una página sencilla empieza en {P1}; una con varias secciones, en {P2}; y un sistema con usuarios y datos guardados, en {P3}. Cuéntame tu idea y te digo el precio exacto, sin costo.` },
+    { t: '¿Cuánto tarda?', txt: `Una página sencilla, unos 3 días. Una con varias secciones, alrededor de una semana. Un sistema completo, unas dos semanas. En la propuesta te doy la fecha exacta.` },
+    { t: '¿Cómo se paga?', use: 'Te sugiero mitad y mitad: te protege a ti y al cliente.', txt: `La mitad para empezar y la otra mitad cuando la app esté lista y te guste.` },
+    { t: '¿Y si no me gusta?', txt: `Mientras la construyo te voy enseñando el avance, y puedes pedir cambios antes de la entrega. No te entrego nada que no te guste.` },
+    { t: '¿Qué necesitas de mí?', txt: `Tu idea y, si los tienes, tu logo, colores, textos y fotos. Si te falta algo, te ayudo con eso.` },
+    { t: '¿Hay que pagar algo cada mes?', txt: `Una página sencilla se puede publicar gratis. Si tu app guarda datos en línea, el servidor puede costar algo al mes; te lo digo antes de empezar.` },
+  ],
+};
+
+const FIVERR = {
+  titulo: 'build a custom web app or website for your business, English or Spanish',
+  tituloEs: 'Crearé una app web o página a la medida para tu negocio, en inglés o español.',
+  categoria: 'Programming & Tech → Website Development',
+  descripcion:
+`Have an idea for an app or a website? I will build it for you, around exactly what you need.
+
+What I can build for you:
+- Business tools: bookings, sales and orders, inventory, customer lists
+- Websites and landing pages for your business or personal brand
+- Study apps: quizzes and practice games for any subject
+- Anything else you have in mind. If it can be done, we will build it
+
+How it works:
+1. You tell me your idea
+2. I send you a plan, a price and a delivery date
+3. You see the progress and ask for changes
+4. You receive your app, ready to use on phone and computer
+
+Please message me before ordering so we can agree on the details.
+
+EN ESPAÑOL: ¿Tienes una idea para una app o una página web? Te la creo a tu medida: citas, ventas, inventario, páginas para tu negocio, apps para estudiar o lo que necesites. Escríbeme antes de ordenar y lo hablamos en español.`,
+  descripcionEs: 'Qué apps creas (negocios, páginas, estudios o lo que sea), cómo trabajas en 4 pasos, y que te escriban antes de comprar. Cierra con un párrafo en español.',
+  tags: ['web application', 'website', 'landing page', 'booking system', 'custom app'],
+  paquetes: [
+    { tier: 'Basic', nombre: 'Simple page', desc: 'One page or one-screen app that works on any phone. Example: a business page or a calculator.', dias: 3, rev: 2, es: 'Página sencilla: una página o app de una sola pantalla.' },
+    { tier: 'Standard', nombre: 'Multi-section website', desc: 'Up to 5 sections or screens, with a contact form and WhatsApp button. Example: a menu or catalog.', dias: 7, rev: 3, es: 'Varias secciones: hasta 5, con formulario y botón de WhatsApp.' },
+    { tier: 'Premium', nombre: 'Custom system', desc: 'User accounts, saved data and an admin panel. Example: sales, inventory or booking system.', dias: 14, rev: 5, es: 'Sistema a medida: usuarios, datos guardados y panel de administración.' },
+  ],
+  pregunta: 'Tell me about your idea: what should the app or website do, who will use it, and do you have a logo, colors or examples you like?',
+  preguntaEs: 'Cuéntame tu idea: qué debe hacer, quién la va a usar, y si tienes logo, colores o ejemplos que te gusten.',
+  faq: [
+    ['Can you build something that is not on the list?', 'Yes. Send me your idea and I will tell you if it can be done, how long it will take and the price.', '¿Puedes hacer algo que no está en la lista? Sí, mándame tu idea.'],
+    ['Will it work on phones?', 'Yes. Everything I build works on phones, tablets and computers.', '¿Funciona en el celular? Sí, en celular, tableta y computadora.'],
+    ['Are there monthly costs?', 'A simple website can be published for free. If your app saves data online, the server may have a small monthly cost. I will tell you before we start.', '¿Hay costos mensuales? Solo si la app guarda datos en línea, y se avisa antes.'],
+    ['Do you speak Spanish?', 'Yes. I work in English and Spanish. ¡Hablo español!', '¿Hablas español? Sí, trabajas en inglés y en español.'],
+  ],
+};
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fill = s => s.replaceAll('{LINK}', C.link).replaceAll('{CORREO}', C.correo).replaceAll('{WA}', C.whatsapp).replaceAll('{OFERTA}', C.oferta)
+  .replaceAll('{P1}', C.precios[0]).replaceAll('{P2}', C.precios[1]).replaceAll('{P3}', C.precios[2]);
+const marks = s => esc(s).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+
+// localStorage puede no existir o lanzar error en iframes con sandbox.
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('kit-twy-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('kit-twy-' + k, JSON.stringify(v)); } catch {} },
+};
+
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+
+const TEXTS = []; // el texto exacto que copia cada botón
+function copyBtn(text, label = 'Copiar') { TEXTS.push(text); return `<button class="btn" type="button" data-copy="${TEXTS.length - 1}">${label}</button>`; }
+
+async function copiar(btn) {
+  const text = TEXTS[+btn.dataset.copy];
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  if (ok) {
+    const old = btn.textContent; btn.textContent = 'Copiado'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  } else {
+    const box = btn.closest('.card, .row, .pkg')?.querySelector('.text');
+    if (box) { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    toast('No pude copiar solo. Ya está seleccionado: cópialo con el menú.');
+  }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copiar(b); });
+
+const meter = (n, max) => `<span class="meter${n > max ? ' over' : ''}">${n} / ${max}</span>`;
+
+/* ---------- contador ---------- */
+const COUNTS = [['msg', 'Mensajes enviados'], ['conv', 'Conversaciones'], ['cli', 'Clientes']];
+function renderCounts() {
+  $('counts').innerHTML = COUNTS.map(([k, l]) => `<div class="count" style="margin-bottom:10px"><span>${l}</span>
+    <button type="button" data-n="${k}" data-d="-1" aria-label="Restar uno a ${l}">−</button><b id="n-${k}" aria-live="polite">${store.get('n-' + k, 0)}</b>
+    <button type="button" data-n="${k}" data-d="1" aria-label="Sumar uno a ${l}">+</button></div>`).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const k = b.dataset.n, v = Math.max(0, store.get('n-' + k, 0) + +b.dataset.d);
+  store.set('n-' + k, v); $('n-' + k).textContent = v;
+});
+
+/* ---------- plan ---------- */
+function renderPlan() {
+  const done = store.get('plan', []);
+  $('plan-list').innerHTML = PLAN.map(d => `<div class="day"><h3>${d.dia}<small>${d.sub}</small></h3><ul>${
+    d.pasos.map(([id, t]) => `<li><label><input type="checkbox" data-step="${id}"${done.includes(id) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('')
+  }</ul></div>`).join('');
+  progress();
+}
+function progress() {
+  const all = PLAN.flatMap(d => d.pasos).length, n = store.get('plan', []).length;
+  $('goal-txt').textContent = `${n} de ${all} pasos hechos · Meta: tu primer cliente`;
+  $('goal-bar').style.width = (100 * n / all) + '%';
+}
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-step]'); if (!c) return;
+  const s = new Set(store.get('plan', [])); c.checked ? s.add(c.dataset.step) : s.delete(c.dataset.step);
+  store.set('plan', [...s]); progress();
+});
+
+/* ---------- tarjetas de texto ---------- */
+function renderLists() {
+  document.querySelectorAll('[data-list]').forEach(el => {
+    el.innerHTML = TEXTOS[el.dataset.list].map(x => {
+      const txt = fill(x.txt);
+      return `<article class="card"><h3>${esc(x.t)}</h3>${x.use ? `<p class="use">${esc(x.use)}</p>` : ''}
+        <p class="text">${marks(txt)}</p><div class="acts"><span></span>${copyBtn(txt)}</div></article>`;
+    }).join('');
+  });
+}
+
+/* ---------- fiverr ---------- */
+function renderFiverr() {
+  const F = FIVERR, fee = C.usd.map(u => '$' + Math.round(u * 0.8));
+  $('fee').textContent = `De $${C.usd[0]}, $${C.usd[1]} y $${C.usd[2]} te llegan ${fee[0]}, ${fee[1]} y ${fee[2]}. Lo que consigas por WhatsApp te llega completo.`;
+  const field = (titulo, body) => `<article class="card"><h3>${titulo}</h3>${body}</article>`;
+  const title = 'I will ' + F.titulo;
+  $('fiverr-fields').innerHTML = [
+    field('1. Título', `<p class="text"><span class="pre">I will </span>${esc(F.titulo)}</p><p class="es">${esc(F.tituloEs)}</p>
+      <div class="acts">${meter(title.length, 80)}${copyBtn(F.titulo)}</div><p class="tip">Fiverr ya escribe “I will” por ti: pega solo lo que sigue.</p>`),
+    field('2. Categoría', `<p class="text">${esc(F.categoria)}</p><p class="es">Programación y tecnología, desarrollo web. Si ves una subcategoría más parecida a tu proyecto, elígela.</p>`),
+    field('3. Etiquetas de búsqueda', `<div class="tags">${F.tags.map(t => { TEXTS.push(t); return `<button type="button" data-copy="${TEXTS.length - 1}" aria-label="Copiar ${t}">${esc(t)}</button>`; }).join('')}</div>
+      <p class="es">app web, página web, landing page, sistema de citas, app a medida. Toca una para copiarla.</p>`),
+    field('4. Paquetes y precios', `<div class="pkgs">${F.paquetes.map((p, i) => `<div class="pkg"><span class="tier">${p.tier}</span>
+      <div class="row"><p class="text">${esc(p.nombre)}</p>${copyBtn(p.nombre)}</div>
+      <div class="row"><p class="text">${esc(p.desc)}</p>${copyBtn(p.desc)}</div>
+      <div class="acts">${meter(p.desc.length, 100)}</div>
+      <dl><dt>Entrega</dt><dd>${p.dias} días</dd><dt>Revisiones</dt><dd>${p.rev}</dd><dt>Precio</dt><dd>$${C.usd[i]}</dd><dt>Recibes</dt><dd>${fee[i]}</dd></dl>
+      <p class="es">${esc(p.es)}</p></div>`).join('')}</div>
+      <p class="tip">Los días de entrega y las revisiones son una sugerencia mía: ajústalos a tu tiempo.</p>`),
+    field('5. Descripción', `<p class="text">${esc(F.descripcion)}</p><p class="es">${esc(F.descripcionEs)}</p><div class="acts">${meter(F.descripcion.length, 1200)}${copyBtn(F.descripcion)}</div>`),
+    field('6. Preguntas frecuentes', F.faq.map(([q, a, es]) => `<div class="qa"><div class="row"><p class="text"><b>${esc(q)}</b></p>${copyBtn(q)}</div>
+      <div class="row"><p class="text">${esc(a)}</p>${copyBtn(a)}</div><p class="es">${esc(es)}</p></div>`).join('')),
+    field('7. Pregunta para el cliente', `<p class="text">${esc(F.pregunta)}</p><p class="es">${esc(F.preguntaEs)}</p><div class="acts"><span></span>${copyBtn(F.pregunta)}</div>
+      <p class="tip">Fiverr se la hace al cliente cuando compra. En tu perfil, pon English y Spanish como idiomas. Si un cliente te escribe en inglés, pégame su mensaje y te ayudo a responder.</p>`),
+    field('8. Imagen', `<p>Usa <a href="#imagenes">la imagen de Fiverr</a> de este kit (1280 × 769).</p>`),
+  ].join('');
+}
+
+renderCounts(); renderPlan(); renderLists(); renderFiverr();
+</script>
+</body>
+</html>

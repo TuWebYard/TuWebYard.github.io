@@ -206,7 +206,7 @@ a{color:inherit}
   <div class="wrap contact">
     <div>
       <h2>Cuéntame tu idea</h2>
-      <p class="sub">Llena esto y copia el mensaje, o envíalo por correo. Te respondo con una propuesta.</p>
+      <p class="sub">Llena esto y envíamelo por WhatsApp, o cópialo y mándalo por correo. Te respondo con una propuesta.</p>
       <form id="f" class="form">
         <p class="small" style="margin-top:14px">Lo que ya está escrito es un ejemplo; cámbialo por lo tuyo.</p>
         <label for="f-nombre">Tu nombre</label>
@@ -224,7 +224,7 @@ a{color:inherit}
     <div class="win msgwin" aria-live="polite">
       <div class="wbar"><i></i><i></i><i></i><span>Tu mensaje</span></div>
       <pre id="msg"></pre>
-      <div class="macts"><button id="copiar" class="btn" type="button">Copiar mensaje</button><a id="mail" class="btn ghost">Enviar por correo</a><a id="wa" class="btn ghost" hidden>WhatsApp</a></div>
+      <div class="macts"><a id="wa" class="btn" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a><button id="copiar" class="btn ghost" type="button">Copiar mensaje</button><a id="mail" class="btn ghost">Enviar por correo</a></div>
       <p id="addr" class="addr"></p>
     </div>
   </div>
@@ -234,7 +234,7 @@ a{color:inherit}
 
 <script>
 {
-  const CONTACTO = { correo: 'TuWebYa@gmail.com', whatsapp: '' };
+  const CONTACTO = { correo: 'TuWebYa@gmail.com', whatsapp: '+1 (809) 292-3027' };
   const CATS = [['todos', 'Todos'], ['negocios', 'Negocios'], ['educacion', 'Educación y juegos'], ['animacion', 'Animación y video'], ['diseno', 'Diseño y web']];
   const PROYECTOS = [
     { cat: 'negocios', art: 'agenda', bar: 'agenda-ya', titulo: 'Agenda Ya', tipo: 'App web para negocios', desc: 'Citas para barberías: el cliente reserva servicio, barbero, día y hora sin contraseña; el dueño ve su agenda, ingresos y ocupación, y recuerda las citas por WhatsApp.', tags: ['Reservas', 'Panel del dueño', 'WhatsApp'], demo: 'a', links: [['Abrir', 'https://claude.ai/artifact/L6DCYePnun2BLasGNHSHhq']] },
