@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de pedidos Tu Web Ya</title>
+<meta name="claude:search" content="Taller de pedidos de Tu Web Ya: un panel para llevar cada encargo de app o página web, desde la propuesta hasta la entrega. Se anota el cliente, su idea y el paquete, se envía la propuesta por WhatsApp, se marca el anticipo y el saldo, y se pasa el resumen a Claude para construirlo. Tarjetas por pedido con estado, cobros y mensajes listos, en carbón y ámbar. También: CRM, gestor de pedidos, cotizaciones, facturación freelance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm workbench: plain Spanish, every button says what it sends
+   IDEA a job board: one ticket per order, moving from proposal to paid
+   PICTURE the live tickets themselves, under a strip of three money figures
+   COLOUR Tu Web Ya brand: charcoal #1E2430 bar, off-white ground, amber #F59E0B for money and actions
+   TYPE Space Grotesk 700 + Inter, as in the brand; LAYOUT tickets two-up from 760px, one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F5,#12161d);--paper:light-dark(#ffffff,#1a1f29);--ink:light-dark(#1E2430,#EEEEEA);--muted:light-dark(#596070,#a5abb7);--line:light-dark(rgba(30,36,48,.13),rgba(247,247,245,.13));--amber:#F59E0B;--amber-ink:light-dark(#92400E,#FBBF24);--well:light-dark(#F3F3F0,#141821);--ok:light-dark(#15803D,#4ADE80);--bad:light-dark(#B91C1C,#F87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:19px}
+p{margin:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:10px;border:1.5px solid var(--amber);background:var(--amber);color:#1E2430;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fbb73a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--amber)}
+.btn.done{background:#22C55E;border-color:#22C55E;color:#0b2414}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.top{background:#1E2430;color:#F7F7F5;padding:14px max(5vw,16px)}
+.topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 19px/1 "Space Grotesk",sans-serif}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--amber);color:#1E2430;font:700 19px/1 "Space Grotesk",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat span{font-size:14px;color:var(--muted)}
+.stat b{display:block;font:700 clamp(24px,3.4vw,34px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat small{font-size:13px;color:var(--muted)}
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:40px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 14.5px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:18px;align-items:start}
+.ord{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+.ord.ex{border-style:dashed}
+.oh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.oh small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.oh select{flex:none;max-width:52%}
+select,input,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+select.st{width:auto;font-weight:600;font-size:14.5px;background:var(--well)}
+.idea{color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.facts div{background:var(--well);border-radius:10px;padding:8px 10px}
+.facts dt{font-size:12.5px;color:var(--muted)}
+.facts dd{margin:0;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}
+.late{color:var(--bad)}
+.pay{display:grid;gap:8px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--amber)}
+.meter i.full{background:#22C55E}
+.payrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}
+.payrow b{font-variant-numeric:tabular-nums}
+.payrow .btns{display:flex;gap:8px}
+.payrow .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.msg{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.msgrow{display:flex;flex-wrap:wrap;gap:8px}
+.msgrow select{flex:1 1 200px;width:auto}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--amber-ink)}
+.text{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:var(--well);border-radius:10px;padding:12px 14px;margin-top:8px;overflow-wrap:anywhere}
+.of{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.of .right{margin-left:auto;display:flex;gap:8px}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;justify-items:start;margin-bottom:18px}
+.how ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;counter-reset:s}
+.how li{counter-increment:s;border-top:3px solid var(--amber);padding-top:14px;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.how li::before{content:counter(s);font:700 15px "Space Grotesk",sans-serif;color:var(--amber-ink)}
+.how li b{color:var(--ink);font-size:16.5px;font-family:"Space Grotesk",sans-serif}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,18,25,.55)}
+.form{display:grid;gap:14px;padding:22px;overflow:auto;max-height:92vh}
+.form label{display:grid;gap:6px;font-size:14.5px;font-weight:600}
+.form label span{font-weight:400;color:var(--muted)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}
+.pk legend{font-size:14.5px;font-weight:600;margin-bottom:6px;padding:0}
+.pk label{display:block;cursor:pointer}
+.pk input{position:absolute;opacity:0;width:1px;height:1px}
+.pk div{border:1.5px solid var(--line);border-radius:10px;padding:10px;height:100%;font-weight:400;font-size:13.5px;color:var(--muted)}
+.pk b{display:block;color:var(--ink);font-size:14.5px}
+.pk input:checked + div{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.pk input:focus-visible + div{outline:3px solid var(--amber);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex!important;align-items:center;gap:10px;font-weight:500!important}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--amber)}
+.total{font:700 22px "Space Grotesk",sans-serif}
+.fa{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:-22px;background:var(--paper);padding:12px 0 2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1E2430;color:#F7F7F5;padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30;max-width:min(92vw,440px);text-align:center}
+@media (max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:first-child{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}.pk{grid-template-columns:1fr}.two{grid-template-columns:1fr}.oh{flex-direction:column}.oh select{max-width:none}}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <span class="logo"><span class="mark">W</span>Taller de pedidos</span>
+    <button class="btn" type="button" id="nuevo">+ Nuevo pedido</button>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span>Pedidos activos</span><b id="s-act">0</b><small id="s-prop">&nbsp;</small></div>
+      <div class="stat"><span>Por cobrar</span><b id="s-cob">RD$0</b><small>de pedidos ya aceptados</small></div>
+      <div class="stat"><span>Cobrado</span><b id="s-ya">RD$0</b><small>en total</small></div>
+    </div>
+    <p class="status" id="status">Cargando tus pedidos…</p>
+    <div class="bar2">
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div id="empty" hidden></div>
+    <div class="grid" id="lista"></div>
+  </div>
+</main>
+
+<section class="band how" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Cómo hacemos cada pedido</h2>
+    <ol>
+      <li><b>Anótalo aquí</b>Cliente, idea y paquete. Envíale la propuesta por WhatsApp con un toque.</li>
+      <li><b>Cobra el anticipo</b>Cuando pague, toca “Cobré el 50%”. El pedido pasa a “Anticipo recibido”.</li>
+      <li><b>Pásamelo</b>Dime en nuestra conversación “construye el pedido de” y el nombre del cliente: lo leo de aquí. O toca “Pásale a Claude” y pega el resumen.</li>
+      <li><b>Revisa y ajusta</b>Te entrego la primera versión, la pruebas y se la enseñas al cliente. Los cambios me los pides igual.</li>
+      <li><b>Entrega y cobra</b>Publico la app, pones el enlace en el pedido y envías “Entrega y saldo”. Luego, la reseña.</li>
+    </ol>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="d-tit">
+  <form class="form" id="form" method="dialog">
+    <h2 id="d-tit">Nuevo pedido</h2>
+    <div class="two">
+      <label>Cliente<input id="f-cliente" required autocomplete="off"></label>
+      <label>WhatsApp del cliente<input id="f-tel" type="tel" inputmode="tel" placeholder="809 000 0000" autocomplete="off"></label>
+    </div>
+    <label>Negocio <span>(si tiene)</span><input id="f-negocio" autocomplete="off"></label>
+    <label>¿Qué quiere?<textarea id="f-idea" rows="3" required placeholder="Lo que la app o la página debe hacer, en sus palabras."></textarea></label>
+    <fieldset class="pk" id="f-pk"><legend>Paquete</legend></fieldset>
+    <div class="two">
+      <label>Precio del paquete (RD$)<input id="f-precio" type="number" min="0" step="100" inputmode="numeric"></label>
+      <label>Entrega<input id="f-entrega" type="date"></label>
+    </div>
+    <label class="check"><input id="f-desc" type="checkbox">Descuento de lanzamiento (20%)</label>
+    <p>Total: <span class="total" id="f-total">RD$0</span></p>
+    <label>Detalles <span>(colores, logo, ejemplos que le gustan)</span><textarea id="f-notas" rows="2"></textarea></label>
+    <label>Enlace del avance o de la app <span>(cuando lo tengas)</span><input id="f-enlace" type="url" inputmode="url" placeholder="https://" autocomplete="off"></label>
+    <div class="fa"><button class="btn ghost" type="button" id="f-cancel">Cancelar</button><button class="btn" type="submit">Guardar pedido</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const PAQ = [
+  { id: 'sencilla', nombre: 'Página o app sencilla', precio: 4200, dias: 3, rev: 2 },
+  { id: 'secciones', nombre: 'Varias pantallas o secciones', precio: 8400, dias: 7, rev: 3 },
+  { id: 'sistema', nombre: 'Sistema a medida', precio: 16800, dias: 14, rev: 5 },
+];
+const EST = [
+  ['propuesta', 'Propuesta enviada'], ['anticipo', 'Anticipo recibido'], ['construccion', 'En construcción'],
+  ['revision', 'En revisión'], ['entregado', 'Entregado'], ['perdido', 'No se dio'],
+];
+const MSG = [['propuesta', 'Propuesta'], ['anticipo', 'Confirmar anticipo'], ['avance', 'Enviar avance'], ['entrega', 'Entrega y saldo'], ['resena', 'Pedir reseña']];
+const EJEMPLO = { id: 'ejemplo', ejemplo: true, cliente: 'María Rosario', tel: '', negocio: 'Colmado La Esquina',
+  idea: 'Una app para llevar las ventas y los fiados del colmado, que puedan usar ella y su esposo desde el celular.',
+  paquete: 'secciones', precio: 8400, desc: true, pagado: 3360, estado: 'construccion', entrega: '', notas: 'Colores rojo y amarillo, como el letrero.', enlace: '' };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => 'RD$' + Math.round(+n || 0).toLocaleString('en-US');
+const pkg = id => PAQ.find(p => p.id === id) || PAQ[0];
+const total = p => Math.round((+p.precio || 0) * (p.desc ? 0.8 : 1));
+const mitad = p => Math.ceil(total(p) / 2);
+const pend = p => Math.max(0, total(p) - (+p.pagado || 0));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const hoy = () => ymd(new Date());
+const masDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const fecha = s => { if (!s) return 'por definir'; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const corta = s => { if (!s) return '—'; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' }); };
+const nombre = p => String(p.cliente || '').trim().split(/\s+/)[0] || 'hola';
+const waNum = t => { const d = String(t || '').replace(/\D/g, ''); return d.length === 10 ? '1' + d : d.length === 11 && d[0] === '1' ? d : ''; };
+const terminado = p => p.estado === 'entregado' && pend(p) === 0;
+const grupo = p => p.estado === 'perdido' ? 'perdidos' : terminado(p) ? 'terminados' : 'activos';
+
+let tt;
+const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); };
+
+/* ---------- mensajes al cliente ---------- */
+function mensaje(k, p) {
+  const n = nombre(p), pk = pkg(p.paquete), link = p.enlace || '[enlace]';
+  if (k === 'propuesta') return `Hola, ${n} 👋 Gracias por contarme tu idea. Esta es mi propuesta:
+
+📲 Qué voy a crear:
+${p.idea}
+
+📦 Paquete: ${pk.nombre}
+💰 Precio: ${money(total(p))}${p.desc ? ' (ya incluye 20% de descuento de lanzamiento)' : ''}
+📅 Entrega: ${fecha(p.entrega)}
+🔁 Incluye ${pk.rev} rondas de cambios
+
+💳 Pago: ${money(mitad(p))} para empezar y ${money(total(p) - mitad(p))} cuando esté listo y te guste.
+
+Si te parece bien, te paso los datos para el anticipo y empiezo enseguida. Cualquier duda, aquí estoy.
+Tu Web Ya`;
+  if (k === 'anticipo') return `¡Recibí tu anticipo de ${money(+p.pagado || mitad(p))}, ${n}! 🙌 Ya empecé con tu proyecto. En unos días te enseño el primer avance.`;
+  if (k === 'avance') return `Hola, ${n}. Aquí tienes el avance de tu proyecto: ${link}
+
+Pruébalo con calma y dime qué te gustaría cambiar. Los cambios están incluidos.`;
+  if (k === 'entrega') return pend(p) > 0
+    ? `¡Tu proyecto está listo, ${n}! 🎉
+
+Aquí lo tienes: ${link}
+
+Para cerrar, solo falta el saldo de ${money(pend(p))}. Gracias por confiar en Tu Web Ya.`
+    : `¡Tu proyecto está listo, ${n}! 🎉 Aquí lo tienes: ${link}
+
+Ya está todo pagado. Gracias por confiar en Tu Web Ya.`;
+  return `Gracias por confiar en Tu Web Ya, ${n}. ¿Me regalas una reseña cortita sobre cómo te fue? Y si me dejas, me gustaría mostrar tu proyecto en mi portafolio.`;
+}
+const msgPorEstado = p => ({ propuesta: 'propuesta', anticipo: 'anticipo', construccion: 'avance', revision: 'avance', entregado: pend(p) ? 'entrega' : 'resena' })[p.estado] || 'propuesta';
+const resumen = p => `Construye este pedido de Tu Web Ya:
+Cliente: ${p.cliente}${p.negocio ? ' (' + p.negocio + ')' : ''}
+Paquete: ${pkg(p.paquete).nombre}, ${money(total(p))}
+Entrega: ${fecha(p.entrega)}
+Lo que quiere: ${p.idea}${p.notas ? '\nDetalles: ' + p.notas : ''}`;
+
+/* ---------- guardado: base de datos de Claude o, si no hay, este navegador ---------- */
+let modo = 'cargando', col = null, pedidos = [], vista = 'activos';
+const LKEY = 'taller-twy-pedidos';
+const local = {
+  leer() { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch { return []; } },
+  escribir(a) { try { localStorage.setItem(LKEY, JSON.stringify(a)); } catch { toast('Este navegador no deja guardar.'); } },
+};
+async function guardar(p) {
+  const { id, ejemplo, ...datos } = p;
+  datos.cambio = Date.now();
+  if (modo === 'db') { try { await col.doc(id).set(datos); } catch (e) { toast('No se pudo guardar. Inténtalo otra vez.'); } return; }
+  const a = local.leer().filter(x => x.id !== id); a.push({ id, ...datos }); local.escribir(a); pedidos = a; pintar();
+}
+async function borrar(id) {
+  if (modo === 'db') { try { await col.doc(id).delete(); } catch { toast('No se pudo borrar.'); } return; }
+  const a = local.leer().filter(x => x.id !== id); local.escribir(a); pedidos = a; pintar();
+}
+function modoLocal() {
+  modo = 'local'; pedidos = local.leer();
+  $('status').textContent = 'Abierto fuera de Claude: los pedidos se guardan solo en este navegador.';
+  pintar();
+}
+async function iniciar() {
+  pintar();
+  if (!(window.claude && typeof window.claude.use === 'function')) return modoLocal();
+  const espera = setTimeout(() => { if (modo === 'cargando') $('status').textContent = 'Tus pedidos tardan en cargar. Revisa la conexión; si siguen sin aparecer, vuelve a abrir la página.'; }, 10000);
+  let db = null;
+  try { db = await window.claude.use('db'); } catch { db = null; }
+  if (!db) { clearTimeout(espera); return modoLocal(); }
+  col = db.collection('pedidos');
+  col.onSnapshot(snap => {
+    clearTimeout(espera); modo = 'db';
+    pedidos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    $('status').textContent = 'Solo tú ves estos pedidos. Claude puede leerlos cuando le pidas construir uno.';
+    pintar();
+  }, err => { clearTimeout(espera); $('status').textContent = 'No pude leer tus pedidos. Vuelve a abrir la página.'; });
+}
+
+/* ---------- pintar ---------- */
+function tarjeta(p) {
+  const pk = pkg(p.paquete), t = total(p), pag = +p.pagado || 0, pct = t ? Math.min(100, 100 * pag / t) : 0;
+  const tarde = p.entrega && p.entrega < hoy() && p.estado !== 'entregado' && p.estado !== 'perdido';
+  const m = msgPorEstado(p), wa = waNum(p.tel), dis = p.ejemplo ? ' disabled' : '';
+  return `<article class="ord${p.ejemplo ? ' ex' : ''}" data-id="${esc(p.id)}">
+    <div class="oh"><div><h3>${esc(p.cliente)}</h3><small>${p.ejemplo ? 'Ejemplo · no se guarda' : esc([p.negocio, p.tel].filter(Boolean).join(' · ') || 'Sin negocio ni número')}</small></div>
+      <select class="st" data-act="estado" aria-label="Estado del pedido de ${esc(p.cliente)}"${dis}>${EST.map(([k, l]) => `<option value="${k}"${k === p.estado ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+    <p class="idea">${esc(p.idea)}</p>
+    <dl class="facts"><div><dt>Paquete</dt><dd>${esc(pk.nombre)}</dd></div><div><dt>Entrega</dt><dd class="${tarde ? 'late' : ''}">${tarde ? 'Atrasado · ' : ''}${corta(p.entrega)}</dd></div><div><dt>Total</dt><dd>${money(t)}${p.desc ? ' <small>(−20%)</small>' : ''}</dd></div></dl>
+    <div class="pay"><div class="meter" aria-hidden="true"><i class="${pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></div>
+      <div class="payrow"><span>Cobrado <b>${money(pag)}</b> de ${money(t)}</span><span class="btns">
+        <button class="btn ghost" type="button" data-act="medio"${dis || (pag >= mitad(p) ? ' disabled' : '')}>Cobré el 50%</button>
+        <button class="btn ghost" type="button" data-act="todo"${dis || (pag >= t ? ' disabled' : '')}>Cobré todo</button></span></div></div>
+    <div class="msg"><div class="msgrow"><select data-act="msg" aria-label="Mensaje para ${esc(p.cliente)}">${MSG.map(([k, l]) => `<option value="${k}"${k === m ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      ${wa ? `<a class="btn" data-act="wa" href="https://wa.me/${wa}?text=${encodeURIComponent(mensaje(m, p))}" target="_blank" rel="noopener">Enviar por WhatsApp</a>` : ''}
+      <button class="btn${wa ? ' ghost' : ''}" type="button" data-act="copiar">Copiar</button></div>
+      <details${p.ejemplo ? ' open' : ''}><summary>Ver el mensaje</summary><p class="text" data-prev>${esc(mensaje(m, p))}</p></details></div>
+    <div class="of"><button class="btn ghost" type="button" data-act="claude">Pásale a Claude</button>
+      <span class="right"><button class="btn ghost" type="button" data-act="editar"${dis}>Editar</button><button class="btn ghost" type="button" data-act="borrar"${dis}>Borrar</button></span></div>
+  </article>`;
+}
+function pintar() {
+  const reales = pedidos.slice();
+  const act = reales.filter(p => grupo(p) === 'activos');
+  $('s-act').textContent = act.length;
+  const enProp = act.filter(p => p.estado === 'propuesta').reduce((s, p) => s + total(p), 0);
+  $('s-prop').textContent = enProp ? `${money(enProp)} en propuestas` : ' ';
+  $('s-cob').textContent = money(reales.filter(p => p.estado !== 'propuesta' && p.estado !== 'perdido').reduce((s, p) => s + pend(p), 0));
+  $('s-ya').textContent = money(reales.reduce((s, p) => s + (+p.pagado || 0), 0));
+  const cuenta = g => reales.filter(p => grupo(p) === g).length;
+  $('tabs').innerHTML = [['activos', 'Activos'], ['terminados', 'Terminados'], ['perdidos', 'No se dieron']]
+    .map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === vista}">${l} (${cuenta(k)})</button>`).join('');
+  const vacio = modo !== 'cargando' && reales.length === 0;
+  $('empty').hidden = !vacio;
+  $('empty').innerHTML = vacio ? `<h2>Tu primer pedido va aquí</h2><p class="status" style="margin:0">Cuando un cliente te escriba, anótalo y envíale la propuesta en un minuto. Abajo ves cómo queda un pedido.</p><button class="btn" type="button" data-act="nuevo">+ Anotar mi primer pedido</button>` : '';
+  const lista = vacio ? [{ ...EJEMPLO, entrega: masDias(4) }] : reales.filter(p => grupo(p) === vista).sort((a, b) => (a.entrega || '9').localeCompare(b.entrega || '9'));
+  $('lista').innerHTML = lista.length ? lista.map(tarjeta).join('') : (modo === 'cargando' ? '' : `<p class="status">No hay pedidos aquí.</p>`);
+}
+
+/* ---------- acciones ---------- */
+const buscar = id => id === 'ejemplo' ? { ...EJEMPLO, entrega: masDias(4) } : pedidos.find(p => p.id === id);
+async function copiar(texto, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch {
+    const ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(ta); ta.select(); try { ok = document.execCommand('copy'); } catch {} ta.remove();
+  }
+  if (ok) { const o = btn.textContent; btn.textContent = 'Copiado'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1600); }
+  else toast('No pude copiar solo. Abre “Ver el mensaje” y cópialo desde ahí.');
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]'); if (tab) { vista = tab.dataset.tab; pintar(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'nuevo') return abrir();
+  const card = b.closest('[data-id]'); if (!card) return;
+  const p = buscar(card.dataset.id); if (!p) return;
+  const msgK = card.querySelector('[data-act="msg"]').value;
+  if (a === 'copiar') return copiar(mensaje(msgK, p), b);
+  if (a === 'claude') return copiar(resumen(p), b).then(() => toast('Resumen copiado: pégalo en tu conversación con Claude.'));
+  if (p.ejemplo) return;
+  if (a === 'editar') return abrir(p);
+  if (a === 'medio') return guardar({ ...p, pagado: Math.max(+p.pagado || 0, mitad(p)), estado: p.estado === 'propuesta' ? 'anticipo' : p.estado });
+  if (a === 'todo') return guardar({ ...p, pagado: total(p) });
+  if (a === 'borrar') {
+    if (b.dataset.seguro) return borrar(p.id);
+    b.dataset.seguro = '1'; b.textContent = '¿Seguro? Toca otra vez';
+    setTimeout(() => { if (b.isConnected) { delete b.dataset.seguro; b.textContent = 'Borrar'; } }, 3500);
+  }
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-act]'); if (!s) return;
+  const card = s.closest('[data-id]'); const p = card && buscar(card.dataset.id); if (!p) return;
+  if (s.dataset.act === 'estado' && !p.ejemplo) return guardar({ ...p, estado: s.value });
+  if (s.dataset.act === 'msg') {
+    const txt = mensaje(s.value, p);
+    card.querySelector('[data-prev]').textContent = txt;
+    const wa = card.querySelector('[data-act="wa"]'); if (wa) wa.href = `https://wa.me/${waNum(p.tel)}?text=${encodeURIComponent(txt)}`;
+  }
+});
+
+/* ---------- formulario ---------- */
+let editando = null, precioTocado = false, fechaTocada = false;
+$('f-pk').insertAdjacentHTML('beforeend', PAQ.map((p, i) => `<label><input type="radio" name="pk" value="${p.id}"${i === 1 ? ' checked' : ''}><div><b>${p.nombre}</b>${money(p.precio)} · ${p.dias} días</div></label>`).join(''));
+const pkSel = () => document.querySelector('input[name="pk"]:checked').value;
+function verTotal() { $('f-total').textContent = money(total({ precio: $('f-precio').value, desc: $('f-desc').checked })); }
+function abrir(p) {
+  editando = p || null; precioTocado = !!p; fechaTocada = !!p;
+  $('d-tit').textContent = p ? 'Editar pedido' : 'Nuevo pedido';
+  const v = p || { cliente: '', tel: '', negocio: '', idea: '', paquete: 'secciones', precio: pkg('secciones').precio, desc: true, entrega: masDias(pkg('secciones').dias), notas: '', enlace: '' };
+  $('f-cliente').value = v.cliente; $('f-tel').value = v.tel || ''; $('f-negocio').value = v.negocio || ''; $('f-idea').value = v.idea;
+  document.querySelector(`input[name="pk"][value="${v.paquete}"]`).checked = true;
+  $('f-precio').value = v.precio; $('f-desc').checked = !!v.desc; $('f-entrega').value = v.entrega || '';
+  $('f-notas').value = v.notas || ''; $('f-enlace').value = v.enlace || '';
+  verTotal(); $('dlg').showModal(); $('f-cliente').focus();
+}
+$('nuevo').addEventListener('click', () => abrir());
+$('f-cancel').addEventListener('click', () => $('dlg').close());
+$('f-pk').addEventListener('change', () => {
+  const pk = pkg(pkSel());
+  if (!precioTocado) $('f-precio').value = pk.precio;
+  if (!fechaTocada) $('f-entrega').value = masDias(pk.dias);
+  verTotal();
+});
+$('f-precio').addEventListener('input', () => { precioTocado = true; verTotal(); });
+$('f-desc').addEventListener('change', verTotal);
+$('f-entrega').addEventListener('input', () => { fechaTocada = true; });
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!$('f-cliente').value.trim() || !$('f-idea').value.trim()) return toast('Escribe el nombre del cliente y lo que quiere.');
+  const enlace = $('f-enlace').value.trim();
+  if (enlace && !/^https:\/\//i.test(enlace)) return toast('El enlace debe empezar por https://');
+  const base = editando || { id: 'p' + Date.now().toString(36), estado: 'propuesta', pagado: 0, creado: Date.now() };
+  guardar({ ...base, cliente: $('f-cliente').value.trim(), tel: $('f-tel').value.trim(), negocio: $('f-negocio').value.trim(),
+    idea: $('f-idea').value.trim(), paquete: pkSel(), precio: Math.max(0, Math.round(+$('f-precio').value || 0)), desc: $('f-desc').checked,
+    entrega: $('f-entrega').value, notas: $('f-notas').value.trim(), enlace });
+  $('dlg').close(); vista = editando ? vista : 'activos';
+  toast(editando ? 'Pedido actualizado' : 'Pedido anotado. Ahora envíale la propuesta.');
+});
+
+iniciar();
+}
+</script>
+</body>
+</html>
