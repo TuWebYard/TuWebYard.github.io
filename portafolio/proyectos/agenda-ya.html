@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Ya — Sistema de citas para barberías</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#0D0E10; --surface:#15171B; --surface-2:#1C1F24;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --cream:#F4F1E9; --muted:#8C9099;
+    --brass:#D4A33A; --brass-soft:rgba(212,163,58,.13);
+    --green:#4FB477; --red:#D9604F;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(900px 500px at 50% -10%, rgba(212,163,58,.10), transparent 70%),var(--bg);
+    color:var(--cream);font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 140px}
+
+  header{padding:26px 0 16px;text-align:center}
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:10px}
+  .pole{width:7px;height:30px;border-radius:4px;
+    background:repeating-linear-gradient(135deg,#F4F1E9 0 5px,#C0392B 5px 10px,#F4F1E9 10px 15px,#2E5C8A 15px 20px);
+    box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+  .brand{font-family:'Instrument Serif',Georgia,serif;font-size:34px;line-height:1;letter-spacing:.2px}
+  .brand em{font-style:italic;color:var(--brass)}
+  .tagline{margin:9px 0 0;color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+  .demobadge{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brass);background:var(--brass-soft);border:1px solid rgba(212,163,58,.3);padding:4px 11px;border-radius:999px}
+
+  /* sesión */
+  .sess{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+    border-radius:13px;padding:9px 12px;margin:18px 0 14px}
+  .sess .av{width:34px;height:34px}
+  .sess .who{flex:1;min-width:0}
+  .sess .who b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sess .who span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .sess .out{appearance:none;background:transparent;border:1px solid var(--line);border-radius:9px;
+    color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:600;padding:7px 11px;cursor:pointer}
+  .rolepill{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:2px 7px;border-radius:999px;color:var(--brass);background:var(--brass-soft);
+    border:1px solid rgba(212,163,58,.3);margin-left:6px;vertical-align:1px}
+
+  .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:4px;margin:0 0 26px}
+  .tabs button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);
+    font-family:inherit;font-size:13px;font-weight:600;padding:10px 4px;border-radius:10px;cursor:pointer;
+    transition:background .18s,color .18s}
+  .tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--cream);box-shadow:inset 0 0 0 1px var(--line-strong)}
+
+  .step{margin-bottom:26px}
+  .steplabel{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .num{width:21px;height:21px;flex:none;border-radius:50%;background:var(--brass-soft);
+    border:1px solid rgba(212,163,58,.34);color:var(--brass);font-size:11px;font-weight:700;display:grid;place-items:center}
+  .steplabel h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;
+    border:0;border-bottom:1px solid var(--line);color:var(--cream);font-family:inherit;font-size:15px;
+    padding:14px 15px;cursor:pointer;transition:background .15s}
+  .opt:last-child{border-bottom:0}
+  .opt:hover{background:rgba(255,255,255,.03)}
+  .opt[aria-pressed="true"]{background:var(--brass-soft);box-shadow:inset 3px 0 0 var(--brass)}
+  .opt .info{flex:1;min-width:0}
+  .opt .name{font-weight:600;display:block}
+  .opt .meta{color:var(--muted);font-size:12.5px}
+  .opt .price{font-weight:700;font-size:14.5px;white-space:nowrap}
+  .opt[aria-pressed="true"] .price{color:var(--brass)}
+  .av{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);border:1px solid var(--line-strong);font-size:12.5px;font-weight:700}
+  .opt[aria-pressed="true"] .av{border-color:var(--brass);color:var(--brass)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{height:0}
+  .chip{flex:none;min-width:62px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:9px 6px;text-align:center;color:var(--cream);font-family:inherit;cursor:pointer;
+    transition:border-color .15s,background .15s}
+  .chip .dow{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .chip .dnum{display:block;font-size:19px;font-weight:700;line-height:1.25}
+  .chip .mon{display:block;font-size:10px;color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--brass-soft);border-color:var(--brass)}
+  .chip[aria-pressed="true"] .dnum{color:var(--brass)}
+
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .slot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 2px;
+    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--cream);cursor:pointer;
+    transition:border-color .15s,background .15s}
+  .slot[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1A1407}
+  .slot:disabled{color:#53565C;background:rgba(255,255,255,.015);cursor:not-allowed;
+    text-decoration:line-through;text-decoration-color:rgba(255,255,255,.2)}
+
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:11px;
+    padding:13px 14px;color:var(--cream);font-family:inherit;font-size:15px}
+  input:focus{outline:0;border-color:var(--brass)}
+  input::placeholder{color:#5C6066}
+  .code-in{text-align:center;letter-spacing:.5em;font-size:26px;font-weight:700;padding:16px 14px}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:linear-gradient(to top,rgba(13,14,16,.99) 55%,rgba(13,14,16,0));
+    padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:520px;margin:0 auto}
+  .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:9px;gap:12px}
+  .sum b{color:var(--cream);font-size:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--brass);
+    color:#1A1407;border:0;border-radius:13px;padding:15px;font-family:inherit;font-size:15.5px;font-weight:700;
+    cursor:pointer;transition:filter .15s,opacity .15s;text-decoration:none}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.33;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line-strong)}
+  .btn.wa{background:#25D366;color:#04210F}
+
+  .done{text-align:center;padding:40px 0 10px}
+  .tick{width:66px;height:66px;margin:0 auto 20px;border-radius:50%;background:var(--brass-soft);
+    border:1px solid rgba(212,163,58,.35);display:grid;place-items:center;font-size:30px;color:var(--brass)}
+  .done h2{font-family:'Instrument Serif',Georgia,serif;font-size:29px;margin:0 0 7px;font-weight:400}
+  .done p{color:var(--muted);margin:0 0 24px;font-size:14px}
+  .ticket{text-align:left;padding:4px 0}
+  .trow{display:flex;justify-content:space-between;gap:14px;padding:12px 15px;border-bottom:1px solid var(--line);font-size:14px}
+  .trow:last-child{border-bottom:0}
+  .trow span{color:var(--muted);font-size:13px}
+  .trow b{font-weight:600;text-align:right}
+  .note{display:flex;gap:9px;align-items:flex-start;margin:16px 0 20px;padding:12px 14px;
+    background:var(--brass-soft);border:1px solid rgba(212,163,58,.26);border-radius:12px;
+    font-size:12.5px;color:#E0CFA3;text-align:left;line-height:1.45}
+  .note.plain{background:var(--surface);border-color:var(--line);color:var(--muted)}
+
+  .datenav{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:13px;padding:8px 10px;margin-bottom:14px}
+  .datenav button{appearance:none;width:34px;height:34px;flex:none;border-radius:9px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--cream);font-size:16px;cursor:pointer;line-height:1}
+  .datenav .lbl{text-align:center;font-size:13.5px;font-weight:600;text-transform:capitalize}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 11px}
+  .kpi .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+  .kpi .v{font-size:21px;font-weight:700;line-height:1.1;display:block}
+  .kpi .v small{font-size:12px;font-weight:600;color:var(--muted)}
+  .kpi.money .v{color:var(--brass)}
+
+  .appt{display:flex;gap:13px;padding:14px 15px;border-bottom:1px solid var(--line)}
+  .appt:last-child{border-bottom:0}
+  .appt.cancel{opacity:.42}
+  .appt .time{flex:none;width:62px;text-align:center}
+  .appt .time b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+  .appt .time span{font-size:10.5px;color:var(--muted)}
+  .appt .body{flex:1;min-width:0}
+  .appt .who{font-weight:600;display:block;margin-bottom:2px}
+  .appt .what{color:var(--muted);font-size:12.5px}
+  .appt .acts{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .mini{font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:8px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--cream);cursor:pointer;
+    text-decoration:none;display:inline-block}
+  .mini.wa{color:#6FE09B;border-color:rgba(37,211,102,.3)}
+  .mini.no{color:var(--red);border-color:rgba(217,96,79,.3)}
+  .pill{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .pill.ok{color:var(--green);background:rgba(79,180,119,.12);border:1px solid rgba(79,180,119,.3)}
+  .pill.wait{color:var(--brass);background:var(--brass-soft);border:1px solid rgba(212,163,58,.3)}
+  .pill.off{color:var(--red);background:rgba(217,96,79,.1);border:1px solid rgba(217,96,79,.3)}
+  .empty{padding:36px 18px;text-align:center;color:var(--muted);font-size:13.5px}
+
+  /* login */
+  .gate{padding:8px 0 0}
+  .gate h1{font-family:'Instrument Serif',Georgia,serif;font-size:26px;font-weight:400;margin:0 0 6px;text-align:center}
+  .gate .sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 22px}
+  .seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:16px}
+  .seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:13.5px;font-weight:600;padding:11px 6px;border-radius:10px;cursor:pointer}
+  .seg button[aria-selected="true"]{background:var(--surface-2);color:var(--cream);box-shadow:inset 0 0 0 1px var(--line-strong)}
+  .linkbtn{display:block;width:100%;margin-top:14px;background:transparent;border:0;color:var(--muted);
+    font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .legal{margin-top:18px;color:#5E6269;font-size:11px;line-height:1.6;text-align:center}
+
+  footer{text-align:center;padding:26px 0 8px;color:#60646B;font-size:11.5px;line-height:1.7}
+  footer b{color:var(--brass);font-weight:600}
+  .hide{display:none!important}
+  .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(12px);
+    background:var(--surface-2);border:1px solid var(--line-strong);border-radius:11px;padding:11px 16px;
+    font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:86vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brandrow">
+      <div class="pole" aria-hidden="true"></div>
+      <div class="brand">Agenda <em>Ya</em></div>
+      <div class="pole" aria-hidden="true"></div>
+    </div>
+    <p class="tagline">Citas para barberías y salones</p>
+    <span class="demobadge">Demostración · Barbería El Clásico</span>
+  </header>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section id="gate" class="gate">
+
+    <div id="g-ident">
+      <h1>Entra para reservar</h1>
+      <p class="sub">Con tu correo o tu número. Sin contraseñas que olvidar.</p>
+      <div class="seg" role="tablist">
+        <button role="tab" id="m-tel" aria-selected="true">Teléfono</button>
+        <button role="tab" id="m-mail" aria-selected="false">Correo</button>
+      </div>
+      <div class="field">
+        <label id="ident-lbl" for="ident">Número de WhatsApp</label>
+        <input id="ident" type="tel" inputmode="tel" placeholder="809 555 1234" autocomplete="tel">
+      </div>
+      <button class="btn" id="g-enviar">Enviar código</button>
+      <div class="note plain" style="margin-top:18px">
+        <span>🔑</span>
+        <div>Para ver el <b>panel del dueño</b> en esta demostración, entra con el número <b>809 555 0000</b> o el correo <b>dueno@elclasico.do</b>.</div>
+      </div>
+      <p class="legal">Al continuar aceptas que la barbería guarde tu nombre y tu contacto<br>únicamente para gestionar tus citas.</p>
+    </div>
+
+    <div id="g-codigo" class="hide">
+      <h1>Escribe tu código</h1>
+      <p class="sub" id="g-destino"></p>
+      <div class="field">
+        <input id="codigo" class="code-in" type="text" inputmode="numeric" maxlength="4" placeholder="····" autocomplete="one-time-code">
+      </div>
+      <button class="btn" id="g-verificar">Verificar</button>
+      <div class="note">
+        <span>📲</span>
+        <div id="g-pista"></div>
+      </div>
+      <button class="linkbtn" id="g-volver">Usar otro número o correo</button>
+    </div>
+
+    <div id="g-nombre" class="hide">
+      <h1>¿Cómo te llamas?</h1>
+      <p class="sub">Es la primera vez que entras. Solo falta tu nombre.</p>
+      <div class="field">
+        <label for="nuevo-nombre">Nombre y apellido</label>
+        <input id="nuevo-nombre" type="text" placeholder="Ej. Wilkin Peña" autocomplete="name">
+      </div>
+      <button class="btn" id="g-crear">Crear mi cuenta</button>
+    </div>
+
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="hide">
+
+    <div class="sess">
+      <span class="av" id="s-ini">··</span>
+      <div class="who"><b id="s-nombre"></b><span id="s-contacto"></span></div>
+      <button class="out" id="s-salir">Salir</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-reservar" aria-selected="true">Reservar</button>
+      <button role="tab" id="tab-mias" aria-selected="false">Mis citas</button>
+      <button role="tab" id="tab-panel" aria-selected="false" class="hide">Panel</button>
+    </div>
+
+    <!-- reservar -->
+    <section id="view-reservar">
+      <div id="form-wrap">
+        <div class="step">
+          <div class="steplabel"><div class="num">1</div><h2>Elige el servicio</h2></div>
+          <div class="card" id="servicios"></div>
+        </div>
+        <div class="step">
+          <div class="steplabel"><div class="num">2</div><h2>Con quién</h2></div>
+          <div class="card" id="barberos"></div>
+        </div>
+        <div class="step">
+          <div class="steplabel"><div class="num">3</div><h2>Qué día</h2></div>
+          <div class="chips" id="dias"></div>
+        </div>
+        <div class="step">
+          <div class="steplabel"><div class="num">4</div><h2>A qué hora</h2></div>
+          <div class="slots" id="horas"></div>
+        </div>
+        <div class="note plain">
+          <span>👤</span>
+          <div>Reservas a nombre de <b id="r-quien"></b>. No tienes que escribir tus datos otra vez.</div>
+        </div>
+      </div>
+
+      <div id="done-wrap" class="hide">
+        <div class="done">
+          <div class="tick">✓</div>
+          <h2>¡Cita confirmada!</h2>
+          <p>Te esperamos. No hace falta llamar.</p>
+        </div>
+        <div class="card ticket" id="ticket"></div>
+        <div class="note">
+          <span>🔔</span>
+          <div>Recibes un recordatorio por WhatsApp <b>2 horas antes</b> de tu cita. Eso es lo que baja los turnos perdidos.</div>
+        </div>
+        <a class="btn wa" id="wa-cliente" href="#" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
+        <div style="height:10px"></div>
+        <button class="btn ghost" id="otra">Hacer otra reserva</button>
+      </div>
+    </section>
+
+    <!-- mis citas -->
+    <section id="view-mias" class="hide">
+      <div class="steplabel"><div class="num">★</div><h2>Mis próximas citas</h2></div>
+      <div class="card" id="lista-mias"></div>
+      <footer>Cada cliente ve solo lo suyo. La agenda completa es del dueño.</footer>
+    </section>
+
+    <!-- panel -->
+    <section id="view-panel" class="hide">
+      <div class="datenav">
+        <button id="prev" aria-label="Día anterior">‹</button>
+        <div class="lbl" id="panel-fecha"></div>
+        <button id="next" aria-label="Día siguiente">›</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="k">Citas</span><span class="v" id="k-citas">0</span></div>
+        <div class="kpi money"><span class="k">Ingreso</span><span class="v" id="k-money"><small>RD$</small>0</span></div>
+        <div class="kpi"><span class="k">Ocupación</span><span class="v" id="k-occ">0<small>%</small></span></div>
+      </div>
+      <div class="steplabel"><div class="num">☰</div><h2>Agenda del día</h2></div>
+      <div class="card" id="lista"></div>
+      <footer>Solo la cuenta del dueño ve esta pantalla.</footer>
+    </section>
+
+  </div>
+
+  <footer>
+    <b>Agenda Ya</b> · un producto de Tu Web Ya<br>
+    Demostración interactiva — los datos son de ejemplo
+  </footer>
+</div>
+
+<div class="bar hide" id="bar">
+  <div class="inner">
+    <div class="sum"><span id="sum-txt">Elige servicio y hora</span><b id="sum-total">RD$0</b></div>
+    <button class="btn" id="confirmar" disabled>Confirmar cita</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SERVICIOS = [
+    {id:"corte",  nombre:"Corte clásico",      min:30, precio:300},
+    {id:"combo",  nombre:"Corte + barba",      min:45, precio:450},
+    {id:"barba",  nombre:"Perfilado de barba", min:20, precio:200},
+    {id:"nino",   nombre:"Corte de niño",      min:25, precio:250},
+    {id:"diseno", nombre:"Diseño / líneas",    min:40, precio:500}
+  ];
+  var BARBEROS = [
+    {id:"b1", nombre:"Starling",  ini:"ST", nota:"El dueño · 12 años"},
+    {id:"b2", nombre:"Jeremy",    ini:"JE", nota:"Fades y diseños"},
+    {id:"b3", nombre:"El Flaco",  ini:"FL", nota:"Barbas y clásicos"}
+  ];
+  var HORAS=[]; for(var h=9;h<=19;h++){ HORAS.push(pad(h)+":00"); if(h<19) HORAS.push(pad(h)+":30"); }
+
+  var DOW=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  var MON=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var LARGO=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+  function pad(n){ return (n<10?"0":"")+n; }
+  function key(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function money(n){ return "RD$"+n.toLocaleString("es-DO"); }
+  function h12(t){ var p=t.split(":"), hh=+p[0], x=hh%12; if(!x) x=12; return x+":"+p[1]+" "+(hh<12?"AM":"PM"); }
+  function hNum(t){ var p=t.split(":"), x=(+p[0])%12; if(!x) x=12; return x+":"+p[1]; }
+  function hAp(t){ return (+t.split(":")[0])<12 ? "AM" : "PM"; }
+  function svc(id){ for(var i=0;i<SERVICIOS.length;i++) if(SERVICIOS[i].id===id) return SERVICIOS[i]; return null; }
+  function brb(id){ for(var i=0;i<BARBEROS.length;i++) if(BARBEROS[i].id===id) return BARBEROS[i]; return null; }
+  function iniciales(n){
+    var p=(n||"").trim().split(/\s+/);
+    return ((p[0]||"?").charAt(0)+(p[1]?p[1].charAt(0):"")).toUpperCase();
+  }
+  function soloDigitos(t){ return (t||"").replace(/\D/g,""); }
+  function telBonito(t){ return t.length===10 ? t.slice(0,3)+" "+t.slice(3,6)+" "+t.slice(6) : t; }
+  function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  var HOY=new Date(); HOY.setHours(0,0,0,0);
+  var DIAS=[]; for(var i=0;i<7;i++) DIAS.push(addDays(HOY,i));
+
+  /* ---------- almacenamiento (demo: navegador) ---------- */
+  function leer(k,def){
+    try{ var r=localStorage.getItem(k); return r ? JSON.parse(r) : def; }catch(e){ return def; }
+  }
+  function escribir(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  var K_USERS="ay-usuarios-v2", K_CITAS="ay-citas-v2", K_SESS="ay-sesion-v2";
+
+  function semillaUsuarios(){
+    return [{id:"u1", nombre:"Starling Pérez", correo:"dueno@elclasico.do", tel:"8095550000", rol:"dueno"}];
+  }
+  function semillaCitas(){
+    var d0=key(DIAS[0]), d1=key(DIAS[1]), d2=key(DIAS[2]);
+    return [
+      {id:1, uid:null, fecha:d0, hora:"09:00", barbero:"b1", servicio:"combo",  nombre:"Amaury Gómez",    tel:"8095551204", estado:"ok"},
+      {id:2, uid:null, fecha:d0, hora:"10:00", barbero:"b2", servicio:"corte",  nombre:"Yunior Castillo", tel:"8294440188", estado:"ok"},
+      {id:3, uid:null, fecha:d0, hora:"11:30", barbero:"b1", servicio:"corte",  nombre:"Randy Mejía",     tel:"8092229071", estado:"wait"},
+      {id:4, uid:null, fecha:d0, hora:"14:00", barbero:"b3", servicio:"barba",  nombre:"Franklin Reyes",  tel:"8497778123", estado:"ok"},
+      {id:5, uid:null, fecha:d0, hora:"15:30", barbero:"b2", servicio:"diseno", nombre:"Jeisson Núñez",   tel:"8091113355", estado:"ok"},
+      {id:6, uid:null, fecha:d0, hora:"17:00", barbero:"b1", servicio:"nino",   nombre:"Erick (hijo)",    tel:"8296664401", estado:"off"},
+      {id:7, uid:null, fecha:d1, hora:"09:30", barbero:"b1", servicio:"corte",  nombre:"Starling Pérez",  tel:"8095558899", estado:"ok"},
+      {id:8, uid:null, fecha:d1, hora:"12:00", barbero:"b3", servicio:"combo",  nombre:"Wilkin Santana",  tel:"8493334422", estado:"wait"},
+      {id:9, uid:null, fecha:d2, hora:"16:00", barbero:"b2", servicio:"corte",  nombre:"Luis Marte",      tel:"8092227766", estado:"ok"}
+    ];
+  }
+
+  var usuarios = leer(K_USERS,null); if(!usuarios || !usuarios.length) usuarios = semillaUsuarios();
+  var citas    = leer(K_CITAS,null);  if(!citas || !citas.length)       citas    = semillaCitas();
+  var sesion   = null;
+
+  function guardarTodo(){ escribir(K_USERS,usuarios); escribir(K_CITAS,citas); }
+
+  function buscarUsuario(metodo,valor){
+    for(var i=0;i<usuarios.length;i++){
+      var u=usuarios[i];
+      if(metodo==="tel"  && u.tel===valor) return u;
+      if(metodo==="mail" && (u.correo||"").toLowerCase()===valor.toLowerCase()) return u;
+    }
+    return null;
+  }
+  function usuarioPorId(id){
+    for(var i=0;i<usuarios.length;i++) if(usuarios[i].id===id) return usuarios[i];
+    return null;
+  }
+
+  var $=function(id){ return document.getElementById(id); };
+  var tt;
+  function toast(m){
+    var el=$("toast"); el.textContent=m; el.classList.add("on");
+    clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); },2300);
+  }
+
+  /* ---------- login ---------- */
+  var login={metodo:"tel", valor:"", codigo:""};
+
+  function pasoLogin(p){
+    $("g-ident").classList.toggle("hide", p!=="ident");
+    $("g-codigo").classList.toggle("hide", p!=="codigo");
+    $("g-nombre").classList.toggle("hide", p!=="nombre");
+  }
+  function setMetodo(m){
+    login.metodo=m;
+    $("m-tel").setAttribute("aria-selected", m==="tel");
+    $("m-mail").setAttribute("aria-selected", m==="mail");
+    var inp=$("ident");
+    if(m==="tel"){
+      $("ident-lbl").textContent="Número de WhatsApp";
+      inp.type="tel"; inp.setAttribute("inputmode","tel");
+      inp.placeholder="809 555 1234"; inp.autocomplete="tel";
+    }else{
+      $("ident-lbl").textContent="Correo electrónico";
+      inp.type="email"; inp.setAttribute("inputmode","email");
+      inp.placeholder="tucorreo@gmail.com"; inp.autocomplete="email";
+    }
+    inp.value="";
+  }
+  $("m-tel").addEventListener("click", function(){ setMetodo("tel"); });
+  $("m-mail").addEventListener("click", function(){ setMetodo("mail"); });
+
+  $("g-enviar").addEventListener("click", function(){
+    var v=$("ident").value.trim();
+    if(login.metodo==="tel"){
+      v=soloDigitos(v);
+      if(v.length!==10){ toast("Escribe los 10 dígitos de tu número"); $("ident").focus(); return; }
+    }else{
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ toast("Revisa el correo"); $("ident").focus(); return; }
+      v=v.toLowerCase();
+    }
+    login.valor=v;
+    login.codigo=String(Math.floor(1000+Math.random()*9000));
+    $("g-destino").textContent = "Lo enviamos a "+(login.metodo==="tel" ? telBonito(v) : v);
+    $("g-pista").innerHTML = "En la versión real este código llega por WhatsApp o correo. "+
+      "Como esta es una demostración, tu código es <b>"+login.codigo+"</b>.";
+    $("codigo").value="";
+    pasoLogin("codigo");
+    setTimeout(function(){ $("codigo").focus(); },120);
+  });
+
+  $("g-volver").addEventListener("click", function(){ pasoLogin("ident"); });
+
+  function verificar(){
+    var c=soloDigitos($("codigo").value);
+    if(c!==login.codigo){ toast("Ese código no coincide"); return; }
+    var u=buscarUsuario(login.metodo, login.valor);
+    if(u){ entrar(u); }
+    else{ pasoLogin("nombre"); setTimeout(function(){ $("nuevo-nombre").focus(); },120); }
+  }
+  $("g-verificar").addEventListener("click", verificar);
+  $("codigo").addEventListener("input", function(){
+    if(soloDigitos(this.value).length===4) verificar();
+  });
+
+  $("g-crear").addEventListener("click", function(){
+    var n=$("nuevo-nombre").value.trim();
+    if(n.length<3){ toast("Escribe tu nombre completo"); $("nuevo-nombre").focus(); return; }
+    var u={ id:"u"+Date.now(), nombre:n, rol:"cliente",
+            tel: login.metodo==="tel" ? login.valor : "",
+            correo: login.metodo==="mail" ? login.valor : "" };
+    usuarios.push(u); guardarTodo(); entrar(u);
+  });
+
+  function entrar(u){
+    sesion=u; escribir(K_SESS,u.id);
+    $("gate").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("s-ini").textContent=iniciales(u.nombre);
+    $("s-nombre").innerHTML=esc(u.nombre)+(u.rol==="dueno"?'<span class="rolepill">Dueño</span>':'');
+    $("s-contacto").textContent = u.tel ? telBonito(u.tel) : (u.correo||"");
+    $("tab-panel").classList.toggle("hide", u.rol!=="dueno");
+    $("r-quien").textContent=u.nombre;
+    tab("reservar");
+    renderCliente(); renderMias(); renderPanel();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("s-salir").addEventListener("click", function(){
+    sesion=null; try{ localStorage.removeItem(K_SESS); }catch(e){}
+    sel={servicio:null,barbero:null,fecha:key(DIAS[0]),hora:null};
+    $("app").classList.add("hide");
+    $("bar").classList.add("hide");
+    $("gate").classList.remove("hide");
+    $("done-wrap").classList.add("hide");
+    $("form-wrap").classList.remove("hide");
+    setMetodo("tel"); pasoLogin("ident");
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* ---------- reservar ---------- */
+  var sel={servicio:null, barbero:null, fecha:key(DIAS[0]), hora:null};
+  var panelDia=new Date(DIAS[0].getTime());
+
+  function renderServicios(){
+    var html="";
+    for(var i=0;i<SERVICIOS.length;i++){ var s=SERVICIOS[i];
+      html+='<button class="opt" data-svc="'+s.id+'" aria-pressed="'+(sel.servicio===s.id)+'">'+
+            '<div class="info"><span class="name">'+s.nombre+'</span><span class="meta">'+s.min+' min</span></div>'+
+            '<span class="price">'+money(s.precio)+'</span></button>';
+    }
+    $("servicios").innerHTML=html;
+  }
+  function renderBarberos(){
+    var html="";
+    for(var i=0;i<BARBEROS.length;i++){ var b=BARBEROS[i];
+      html+='<button class="opt" data-brb="'+b.id+'" aria-pressed="'+(sel.barbero===b.id)+'">'+
+            '<span class="av">'+b.ini+'</span><div class="info"><span class="name">'+b.nombre+'</span>'+
+            '<span class="meta">'+b.nota+'</span></div></button>';
+    }
+    $("barberos").innerHTML=html;
+  }
+  function renderDias(){
+    var html="";
+    for(var i=0;i<DIAS.length;i++){ var d=DIAS[i], k=key(d);
+      html+='<button class="chip" data-dia="'+k+'" aria-pressed="'+(sel.fecha===k)+'">'+
+            '<span class="dow">'+(i===0?"Hoy":DOW[d.getDay()])+'</span>'+
+            '<span class="dnum">'+d.getDate()+'</span><span class="mon">'+MON[d.getMonth()]+'</span></button>';
+    }
+    $("dias").innerHTML=html;
+  }
+  function ocupado(f,b,hh){
+    for(var i=0;i<citas.length;i++){ var c=citas[i];
+      if(c.estado!=="off" && c.fecha===f && c.barbero===b && c.hora===hh) return true;
+    }
+    return false;
+  }
+  function renderHoras(){
+    var html="";
+    for(var i=0;i<HORAS.length;i++){ var hh=HORAS[i];
+      var off = sel.barbero ? ocupado(sel.fecha, sel.barbero, hh) : false;
+      html+='<button class="slot" data-hora="'+hh+'" aria-pressed="'+(sel.hora===hh)+'"'+(off?" disabled":"")+'>'+h12(hh)+'</button>';
+    }
+    $("horas").innerHTML=html;
+  }
+  function renderBarra(){
+    var s=sel.servicio?svc(sel.servicio):null;
+    var listo=!!(sel.servicio&&sel.barbero&&sel.fecha&&sel.hora);
+    var txt;
+    if(!sel.servicio) txt="Elige un servicio";
+    else if(!sel.barbero) txt="¿Con quién te atiendes?";
+    else if(!sel.hora) txt="Elige una hora";
+    else txt=s.nombre+" · "+h12(sel.hora)+" con "+brb(sel.barbero).nombre;
+    $("sum-txt").textContent=txt;
+    $("sum-total").textContent=s?money(s.precio):"RD$0";
+    $("confirmar").disabled=!listo;
+  }
+  function renderCliente(){ renderServicios(); renderBarberos(); renderDias(); renderHoras(); renderBarra(); }
+
+  $("servicios").addEventListener("click", function(e){
+    var b=e.target.closest("[data-svc]"); if(!b) return;
+    var v=b.getAttribute("data-svc");
+    sel.servicio = (sel.servicio===v)?null:v;
+    renderServicios(); renderBarra();
+  });
+  $("barberos").addEventListener("click", function(e){
+    var b=e.target.closest("[data-brb]"); if(!b) return;
+    sel.barbero=b.getAttribute("data-brb");
+    if(sel.hora && ocupado(sel.fecha,sel.barbero,sel.hora)) sel.hora=null;
+    renderBarberos(); renderHoras(); renderBarra();
+  });
+  $("dias").addEventListener("click", function(e){
+    var b=e.target.closest("[data-dia]"); if(!b) return;
+    sel.fecha=b.getAttribute("data-dia");
+    if(sel.hora && sel.barbero && ocupado(sel.fecha,sel.barbero,sel.hora)) sel.hora=null;
+    renderDias(); renderHoras(); renderBarra();
+  });
+  $("horas").addEventListener("click", function(e){
+    var b=e.target.closest("[data-hora]"); if(!b||b.disabled) return;
+    if(!sel.barbero){ toast("Primero elige con quién te atiendes"); return; }
+    sel.hora=b.getAttribute("data-hora");
+    renderHoras(); renderBarra();
+  });
+
+  function fechaLarga(k){
+    var p=k.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]);
+    return LARGO[d.getDay()]+" "+d.getDate()+" de "+MON[d.getMonth()];
+  }
+
+  $("confirmar").addEventListener("click", function(){
+    if(!sesion) return;
+    var cita={ id:Date.now(), uid:sesion.id, fecha:sel.fecha, hora:sel.hora,
+               barbero:sel.barbero, servicio:sel.servicio,
+               nombre:sesion.nombre, tel:sesion.tel||"", estado:"wait" };
+    citas.push(cita); guardarTodo();
+
+    var s=svc(cita.servicio), b=brb(cita.barbero);
+    $("ticket").innerHTML=
+      '<div class="trow"><span>Servicio</span><b>'+s.nombre+'</b></div>'+
+      '<div class="trow"><span>Barbero</span><b>'+b.nombre+'</b></div>'+
+      '<div class="trow"><span>Día</span><b>'+fechaLarga(cita.fecha)+'</b></div>'+
+      '<div class="trow"><span>Hora</span><b>'+h12(cita.hora)+' · '+s.min+' min</b></div>'+
+      '<div class="trow"><span>A nombre de</span><b>'+esc(cita.nombre)+'</b></div>'+
+      '<div class="trow"><span>Total a pagar</span><b style="color:var(--brass)">'+money(s.precio)+'</b></div>';
+
+    var msg="¡Hola "+cita.nombre.split(" ")[0]+"! Tu cita en Barbería El Clásico quedó confirmada:\n\n"+
+            s.nombre+" con "+b.nombre+"\n"+fechaLarga(cita.fecha)+" a las "+h12(cita.hora)+"\n"+
+            "Total: "+money(s.precio)+"\n\nSi no puedes venir, avísanos por aquí.";
+    var destino = cita.tel || "8095550000";
+    $("wa-cliente").setAttribute("href","https://wa.me/1"+destino+"?text="+encodeURIComponent(msg));
+
+    $("form-wrap").classList.add("hide");
+    $("done-wrap").classList.remove("hide");
+    $("bar").classList.add("hide");
+    window.scrollTo({top:0,behavior:"smooth"});
+    renderMias(); renderPanel();
+  });
+
+  $("otra").addEventListener("click", function(){
+    sel={servicio:null,barbero:null,fecha:key(DIAS[0]),hora:null};
+    $("done-wrap").classList.add("hide");
+    $("form-wrap").classList.remove("hide");
+    $("bar").classList.remove("hide");
+    renderCliente();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* ---------- mis citas ---------- */
+  function renderMias(){
+    if(!sesion){ return; }
+    var mias=[];
+    for(var i=0;i<citas.length;i++) if(citas[i].uid===sesion.id) mias.push(citas[i]);
+    mias.sort(function(a,b){ return (a.fecha+a.hora) < (b.fecha+b.hora) ? -1 : 1; });
+
+    var html="";
+    for(var j=0;j<mias.length;j++){
+      var c=mias[j], s=svc(c.servicio), b=brb(c.barbero);
+      var pill = c.estado==="ok" ? '<span class="pill ok">Confirmada</span>'
+               : c.estado==="wait" ? '<span class="pill wait">Por confirmar</span>'
+               : '<span class="pill off">Cancelada</span>';
+      var acts = c.estado!=="off" ? '<button class="mini no" data-cancelar="'+c.id+'">Cancelar mi cita</button>' : '';
+      html+='<div class="appt'+(c.estado==="off"?" cancel":"")+'">'+
+            '<div class="time"><b>'+hNum(c.hora)+'</b><span>'+hAp(c.hora)+'</span></div>'+
+            '<div class="body"><span class="who">'+fechaLarga(c.fecha)+' '+pill+'</span>'+
+            '<span class="what">'+s.nombre+' · '+b.nombre+' · '+money(s.precio)+'</span>'+
+            '<div class="acts">'+acts+'</div></div></div>';
+    }
+    $("lista-mias").innerHTML = html ||
+      '<div class="empty">Todavía no tienes citas.<br>Reserva una en la pestaña de al lado.</div>';
+  }
+  $("lista-mias").addEventListener("click", function(e){
+    var b=e.target.closest("[data-cancelar]"); if(!b) return;
+    var id=+b.getAttribute("data-cancelar");
+    for(var i=0;i<citas.length;i++) if(citas[i].id===id){ citas[i].estado="off"; break; }
+    guardarTodo(); renderMias(); renderPanel(); renderHoras();
+    toast("Cita cancelada · el horario queda libre");
+  });
+
+  /* ---------- panel ---------- */
+  function delDia(k){
+    var out=[];
+    for(var i=0;i<citas.length;i++) if(citas[i].fecha===k) out.push(citas[i]);
+    out.sort(function(a,b){ return a.hora<b.hora?-1:1; });
+    return out;
+  }
+  function renderPanel(){
+    if(!sesion || sesion.rol!=="dueno") return;
+    var k=key(panelDia), esHoy = k===key(DIAS[0]);
+    $("panel-fecha").textContent=(esHoy?"Hoy · ":"")+fechaLarga(k);
+
+    var lista=delDia(k), activas=0, ingreso=0, html="";
+    for(var i=0;i<lista.length;i++){
+      var c=lista[i], s=svc(c.servicio), b=brb(c.barbero);
+      if(c.estado!=="off"){ activas++; ingreso+=s.precio; }
+      var pill = c.estado==="ok" ? '<span class="pill ok">Confirmada</span>'
+               : c.estado==="wait" ? '<span class="pill wait">Por confirmar</span>'
+               : '<span class="pill off">Cancelada</span>';
+      var msg="¡Hola "+c.nombre.split(" ")[0]+"! Te recordamos tu cita en Barbería El Clásico: "+
+              s.nombre+" con "+b.nombre+", "+fechaLarga(c.fecha)+" a las "+h12(c.hora)+
+              ". ¿Nos confirmas que vienes?";
+      var acts="";
+      if(c.tel) acts+='<a class="mini wa" href="https://wa.me/1'+c.tel+'?text='+encodeURIComponent(msg)+
+                      '" target="_blank" rel="noopener">Recordar por WhatsApp</a>';
+      if(c.estado==="wait") acts+='<button class="mini" data-ok="'+c.id+'">Confirmar</button>';
+      if(c.estado!=="off")  acts+='<button class="mini no" data-off="'+c.id+'">Cancelar</button>';
+
+      html+='<div class="appt'+(c.estado==="off"?" cancel":"")+'">'+
+            '<div class="time"><b>'+hNum(c.hora)+'</b><span>'+hAp(c.hora)+' · '+s.min+'m</span></div>'+
+            '<div class="body"><span class="who">'+esc(c.nombre)+' '+pill+'</span>'+
+            '<span class="what">'+s.nombre+' · '+b.nombre+' · '+money(s.precio)+'</span>'+
+            '<div class="acts">'+acts+'</div></div></div>';
+    }
+    $("lista").innerHTML = html || '<div class="empty">No hay citas este día.<br>Un día vacío también es información.</div>';
+    $("k-citas").textContent=activas;
+    $("k-money").innerHTML='<small>RD$</small>'+ingreso.toLocaleString("es-DO");
+    var cap=HORAS.length*BARBEROS.length;
+    $("k-occ").innerHTML=Math.round(activas/cap*100)+'<small>%</small>';
+  }
+  $("prev").addEventListener("click", function(){ panelDia=addDays(panelDia,-1); renderPanel(); });
+  $("next").addEventListener("click", function(){ panelDia=addDays(panelDia,1); renderPanel(); });
+  $("lista").addEventListener("click", function(e){
+    var ok=e.target.closest("[data-ok]"), no=e.target.closest("[data-off]");
+    var id = ok ? +ok.getAttribute("data-ok") : no ? +no.getAttribute("data-off") : null;
+    if(id===null) return;
+    for(var i=0;i<citas.length;i++) if(citas[i].id===id){
+      citas[i].estado = ok ? "ok" : "off";
+      toast(ok ? "Cita confirmada" : "Cita cancelada · el horario queda libre");
+      break;
+    }
+    guardarTodo(); renderPanel(); renderMias(); renderHoras();
+  });
+
+  /* ---------- pestañas ---------- */
+  function tab(which){
+    var esDueno = sesion && sesion.rol==="dueno";
+    if(which==="panel" && !esDueno) which="reservar";
+    $("tab-reservar").setAttribute("aria-selected", which==="reservar");
+    $("tab-mias").setAttribute("aria-selected", which==="mias");
+    $("tab-panel").setAttribute("aria-selected", which==="panel");
+    $("view-reservar").classList.toggle("hide", which!=="reservar");
+    $("view-mias").classList.toggle("hide", which!=="mias");
+    $("view-panel").classList.toggle("hide", which!=="panel");
+    var enForm = !$("form-wrap").classList.contains("hide");
+    $("bar").classList.toggle("hide", !(which==="reservar" && enForm));
+    if(which==="mias") renderMias();
+    if(which==="panel") renderPanel();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $("tab-reservar").addEventListener("click", function(){ tab("reservar"); });
+  $("tab-mias").addEventListener("click", function(){ tab("mias"); });
+  $("tab-panel").addEventListener("click", function(){ tab("panel"); });
+
+  /* ---------- arranque ---------- */
+  setMetodo("tel");
+  pasoLogin("ident");
+  var sid = leer(K_SESS,null);
+  if(sid){ var u=usuarioPorId(sid); if(u) entrar(u); }
+})();
+</script>
+</body>
+</html>

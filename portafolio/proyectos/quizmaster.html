@@ -1,0 +1,583 @@
+<!-- Copia este archivo como index.html para publicarlo en GitHub Pages, Netlify o abrirlo en tu navegador -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title id="doc-title">QuizMaster</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: {
+            obsidian: { bg: '#090D16', surface: '#111827', card: '#161F33', border: '#263554' },
+            neon: { cyan: '#00E5FF' },
+            chem: { emerald: '#10B981', violet: '#A855F7', amber: '#F59E0B', crimson: '#EF4444' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #090D16; color: #F8FAFC; -webkit-tap-highlight-color: transparent; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-obsidian-bg antialiased">
+  <div id="app" class="w-full max-w-md min-h-screen bg-obsidian-bg flex flex-col justify-between border-x border-obsidian-border/50 relative shadow-2xl">
+    <!-- Header -->
+    <header class="p-4 border-b border-obsidian-border/60 bg-obsidian-surface/90 backdrop-blur sticky top-0 z-40 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div id="app-badge" class="w-9 h-9 rounded-xl bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-center text-neon-cyan font-mono font-black text-sm"></div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight text-white flex items-center gap-1.5"><span id="app-name"></span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-chem-violet/20 border border-chem-violet/40 text-chem-violet font-semibold">WEB</span></h1>
+          <p id="app-subtitle" class="text-xs text-slate-400"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-chem-amber/15 border border-chem-amber/40 text-chem-amber text-xs font-bold"><span>🔥</span><span id="streak-counter">3 d</span></div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-chem-violet/15 border border-chem-violet/40 text-chem-violet text-xs font-bold"><span>⚡</span><span id="xp-counter">450 XP</span></div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main id="main-content" class="flex-1 p-4 pb-24 overflow-y-auto hide-scrollbar"></main>
+    <div id="toast" role="status" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-xs p-3 rounded-xl bg-obsidian-card border border-neon-cyan/60 text-xs text-white shadow-2xl"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-obsidian-surface/95 border-t border-obsidian-border/80 backdrop-blur py-2 px-3 z-50 flex items-center justify-around">
+      <button onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-neon-cyan text-xs font-semibold py-1 px-2">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13.5v5.5a2 2 0 01-2 2h-10a2 2 0 01-2-2v-5.5a4.5 4.5 0 012.3-3.92L11 3.86a2 2 0 012 0l3.7 2.22A4.5 4.5 0 0119 13.5z"/></svg>
+        <span>Jugar</span>
+      </button>
+      <button onclick="navigate('duel')" id="nav-duel" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-xs font-semibold py-1 px-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <span>Duelo 1v1</span>
+      </button>
+      <button onclick="navigate('create')" id="nav-create" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-xs font-semibold py-1 px-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Crear</span>
+      </button>
+      <button onclick="navigate('stats')" id="nav-stats" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-xs font-semibold py-1 px-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>Progreso</span>
+      </button>
+      <button onclick="navigate('ranking')" id="nav-ranking" class="nav-btn flex flex-col items-center gap-1 text-slate-400 text-xs font-semibold py-1 px-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <span>Ranking</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ============================================================================
+       MOTOR GENÉRICO DE TRIVIA — para reutilizarlo con otra materia,
+       edita ÚNICAMENTE el objeto TOPIC de abajo. El resto del script
+       (navegación, duelos, estadísticas, ranking) no depende de química.
+
+       Esquema de cada pregunta en TOPIC.questions:
+         { id, name, formula, type, level, xp,
+           question, options:[4], correct:(0-3), explanation,
+           equation?: string, fact?: string }
+       - "formula" es una etiqueta corta en mono (puede ser una fórmula,
+         una fecha, un término, lo que tenga sentido para el tema).
+       - "type" debe coincidir con la "key" de una categoría en TOPIC.categories.
+       - "level" debe coincidir con un "level" definido en TOPIC.levels.
+       - "storageKey" separa el progreso guardado de cada tema; usa uno distinto por app.
+       ============================================================================ */
+    const TOPIC = {
+      storageKey: "qm",
+      pageTitle: "QuizMaster - Trivia de Química Orgánica & Inorgánica",
+      appName: "QuizMaster",
+      badge: "QM",
+      subtitle: "Química Orgánica & Inorgánica",
+      categories: [
+        { key: "ORGANIC", shortLabel: "Orgánicos", fullLabel: "Química Orgánica", emoji: "🌿", color: "chem-emerald" },
+        { key: "INORGANIC", shortLabel: "Inorgánicos", fullLabel: "Química Inorgánica", emoji: "💎", color: "neon-cyan" }
+      ],
+      levels: [
+        { level: 1, title: "Principiante", stars: "★☆☆☆", color: "chem-emerald", desc: "CH₄, H₂SO₄, nomenclatura IUPAC" },
+        { level: 2, title: "Intermedio", stars: "★★☆☆", color: "neon-cyan", desc: "Benceno, cetonas, redox" },
+        { level: 3, title: "Avanzado", stars: "★★★☆", color: "chem-amber", desc: "Hibridación orbital sp/sp², pKa" },
+        { level: 4, title: "Experto", stars: "★★★★", color: "chem-crimson", desc: "Complejo de Vaska, adición oxidativa" }
+      ],
+      ui: {
+        duelDescription: "Rondas cronometradas de 12s con comodines 50/50 y espectrometría.",
+        filterLabel: "Filtrar Compuestos:",
+        allLabel: "Todos",
+        allEmoji: "🧪",
+        createTitle: "Creador de Cuestionarios Químicos",
+        placeholderName: "Nombre del compuesto (Ej: Aspirina)",
+        placeholderTag: "Fórmula molecular (Ej: C₉H₈O₄)",
+        placeholderExplanation: "Explicación detallada",
+        statsTitle: "Investigador Químico",
+        statsSubtitle: "Nivel de Laboratorio 2",
+        masteredLabel: "Compuestos Dominados"
+      },
+      ranking: [
+        { name: "Elena Rostova", group: "Univ. Heidelberg", xp: 4250 },
+        { name: "Kenji Takahashi", group: "Univ. Tokio", xp: 3980 },
+        { name: "Sofia Valenzuela", group: "UNAM Química", xp: 3740 }
+      ],
+      selfGroup: "QuizMaster Web",
+      questions: [
+        {
+          id: "org_beg_1", name: "Metano", formula: "CH₄", type: "ORGANIC", level: 1, xp: 25,
+          question: "¿Cuál es la geometría molecular y la hibridación del carbono en el metano (CH₄)?",
+          options: ["Tetraédrica con hibridación sp³", "Trigonal plana con hibridación sp²", "Lineal con hibridación sp", "Piramidal trigonal sp³d"],
+          correct: 0,
+          explanation: "Posee 4 enlaces C-H simples equivalentes. La repulsión electrónica minimizada genera ángulos de 109.5°, correspondientes a una hibridación orbital sp³.",
+          equation: "CH₄ + 2O₂ → CO₂ + 2H₂O + 891 kJ/mol",
+          fact: "Componente principal (>85%) del gas natural."
+        },
+        {
+          id: "inorg_beg_1", name: "Ácido Sulfúrico", formula: "H₂SO₄", type: "INORGANIC", level: 1, xp: 25,
+          question: "¿Qué estado de oxidación posee el azufre en el ácido sulfúrico (H₂SO₄)?",
+          options: ["+4", "+6", "+2", "-2"],
+          correct: 1,
+          explanation: "Con H (+1 × 2 = +2) y O (-2 × 4 = -8), para equilibrar la carga neutra el azufre actúa con +6.",
+          equation: "SO₃ + H₂O → H₂SO₄",
+          fact: "Considerado el reactivo rey de la industria química pesada."
+        },
+        {
+          id: "org_int_1", name: "Benceno", formula: "C₆H₆", type: "ORGANIC", level: 2, xp: 50,
+          question: "¿Por qué el benceno (C₆H₆) no experimenta fácilmente reacciones de adición?",
+          options: ["Por su energía de resonancia aromática (Regla de Hückel 4n+2)", "Porque carece de enlaces pi", "Porque todos sus carbonos son sp³", "Por tensión de anillo angular"],
+          correct: 0,
+          explanation: "Sus 6 electrones pi deslocalizados forman un anillo aromático estable que prefiere la sustitución electrofílica antes que destruir la conjugación.",
+          equation: "C₆H₆ + Br₂ (FeBr₃) → C₆H₅Br + HBr",
+          fact: "Kekulé soñó con una serpiente mordiéndose la cola para describir su forma cíclica."
+        },
+        {
+          id: "inorg_int_1", name: "Permanganato de Potasio", formula: "KMnO₄", type: "INORGANIC", level: 2, xp: 50,
+          question: "En medio ácido fuerte, ¿a qué especie se reduce el ion permanganato (MnO₄⁻)?",
+          options: ["Mn²⁺ (incoloro o rosa muy pálido)", "MnO₂ marrón", "MnO₄²⁻ verde", "Mn(OH)₃"],
+          correct: 0,
+          explanation: "En volumetría ácida: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Pasa de +7 a +2 actuando como autoindicador.",
+          equation: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (E° = +1.51 V)",
+          fact: "Su intenso color violeta proviene de transferencia de carga ligando a metal."
+        },
+        {
+          id: "org_adv_1", name: "Acetileno", formula: "C₂H₂", type: "ORGANIC", level: 3, xp: 100,
+          question: "¿Por qué los hidrógenos del etino (H-C≡C-H) tienen mayor acidez (pKa ~25)?",
+          options: ["Por el 50% de carácter 's' en el carbono híbrido sp que estabiliza la base conjugada", "Por enlaces conjugados dobles", "Porque el triple enlace disminuye la electronegatividad", "Porque forma carbocationes estables"],
+          correct: 0,
+          explanation: "A mayor carácter s, los electrones se sitúan más cerca del núcleo atómico, reteniendo la carga negativa del carbanión acetiluro con mayor fuerza.",
+          equation: "H-C≡C-H + NaNH₂ → H-C≡C⁻ Na⁺ + NH₃",
+          fact: "Alcanza temperaturas superiores a 3,300 °C en sopletes oxiacetilénicos."
+        },
+        {
+          id: "inorg_exp_1", name: "Complejo de Vaska", formula: "IrCl(CO)[P(C₆H₅)₃]₂", type: "INORGANIC", level: 4, xp: 200,
+          question: "¿Qué tipo de reacción fundamental experimenta al fijar O₂ o H₂?",
+          options: ["Adición oxidativa (aumenta 2 unidades el estado de oxidación y la coordinación)", "Eliminación reductora", "Inserción migratoria 1,1", "Sustitución disociativa Sn1"],
+          correct: 0,
+          explanation: "El complejo plano cuadrado de 16e⁻ con Iridio(I) d⁸ pasa a ser octaédrico de 18e⁻ con Iridio(III) d⁶.",
+          equation: "trans-[IrCl(CO)(PPh₃)₂] + H₂ ⇌ cis-[Ir(H)₂Cl(CO)(PPh₃)₂]",
+          fact: "Prototipo organometálico sintético descubierto en 1961."
+        }
+      ]
+    };
+
+    // localStorage puede no existir o lanzar error en iframes con sandbox.
+    const store = {
+      get(key, fallback) {
+        try { const v = localStorage.getItem(`${TOPIC.storageKey}_${key}`); return v === null ? fallback : v; } catch { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(`${TOPIC.storageKey}_${key}`, value); } catch {}
+      }
+    };
+
+    let toastTimer;
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    const state = {
+      xp: parseInt(store.get('xp', '450')),
+      streak: parseInt(store.get('streak', '3')),
+      categoryFilter: 'ALL',
+      currentScreen: 'home',
+      activeQuiz: null,
+      quizTimer: 25,
+      timerInterval: null,
+      masteredCompounds: JSON.parse(store.get('mastered', JSON.stringify(TOPIC.questions.slice(0, 2).map(q => q.formula)))),
+      duelState: { active: false, timeLeft: 12, userScore: 0, oppScore: 0, round: 0, fiftyUsed: false, timerUsed: false, spectroUsed: false, questions: [] }
+    };
+
+    function applyBranding() {
+      document.getElementById('doc-title').textContent = TOPIC.pageTitle;
+      document.title = TOPIC.pageTitle;
+      document.getElementById('app-badge').textContent = TOPIC.badge;
+      document.getElementById('app-name').textContent = TOPIC.appName;
+      document.getElementById('app-subtitle').textContent = TOPIC.subtitle;
+    }
+
+    function navigate(screen) {
+      state.currentScreen = screen;
+      clearInterval(state.timerInterval);
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-neon-cyan');
+        btn.classList.add('text-slate-400');
+      });
+      const active = document.getElementById(`nav-${screen}`);
+      if (active) {
+        active.classList.remove('text-slate-400');
+        active.classList.add('text-neon-cyan');
+      }
+      renderScreen();
+    }
+
+    function renderFilterButtons() {
+      const all = [{ key: 'ALL', shortLabel: TOPIC.ui.allLabel, emoji: TOPIC.ui.allEmoji, color: 'chem-violet' }, ...TOPIC.categories];
+      return `<div class="grid grid-cols-${all.length} gap-2">${all.map(c => {
+        const active = state.categoryFilter === c.key;
+        return `<button onclick="setFilter('${c.key}')" class="py-2 text-xs font-bold rounded-xl border ${active ? `bg-${c.color}/20 border-${c.color} text-white` : 'bg-obsidian-card border-obsidian-border text-slate-400'}">${c.emoji} ${c.shortLabel}</button>`;
+      }).join('')}</div>`;
+    }
+
+    function renderLevelCards() {
+      return TOPIC.levels.map(lv => `
+        <div onclick="startQuiz(${lv.level})" class="p-3.5 rounded-xl bg-obsidian-card border border-${lv.color}/40 hover:border-${lv.color} cursor-pointer flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-${lv.color}/20 border border-${lv.color} text-${lv.color} font-black flex items-center justify-center">${lv.level}</div>
+            <div><h4 class="font-bold text-sm text-white">${lv.title} ${lv.stars}</h4><p class="text-xs text-slate-400">${lv.desc}</p></div>
+          </div>
+          <span class="text-${lv.color}">▶</span>
+        </div>`).join('');
+    }
+
+    function renderMasteryBars() {
+      return TOPIC.categories.map(c => {
+        const total = TOPIC.questions.filter(q => q.type === c.key).length;
+        const mastered = state.masteredCompounds.filter(f => TOPIC.questions.find(q => q.formula === f && q.type === c.key)).length;
+        const pct = total ? Math.round((mastered / total) * 100) : 0;
+        return `<div><div class="flex justify-between mb-1 text-${c.color} font-semibold"><span>${c.emoji} ${c.fullLabel}</span><span>${pct}%</span></div><div class="w-full h-1.5 bg-obsidian-surface rounded-full"><div class="h-full bg-${c.color} rounded-full" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+    }
+
+    function renderRankingRows() {
+      const rows = [...TOPIC.ranking, { name: "Tú (Estudiante)", group: TOPIC.selfGroup, xp: state.xp, isSelf: true }]
+        .sort((a, b) => b.xp - a.xp)
+        .map((u, i) => ({ ...u, rank: i + 1 }));
+      return rows.map(u => `
+        <div class="p-3 rounded-xl border flex items-center justify-between ${u.isSelf ? 'bg-neon-cyan/15 border-neon-cyan' : 'bg-obsidian-card border-obsidian-border'}">
+          <div class="flex items-center gap-2.5">
+            <span class="font-black text-sm text-neon-cyan">#${u.rank}</span>
+            <div><span class="font-bold text-white block">${u.name}</span><span class="text-[11px] text-slate-400">${u.group}</span></div>
+          </div>
+          <span class="font-mono font-bold text-neon-cyan">${u.xp} XP</span>
+        </div>`).join('');
+    }
+
+    function renderScreen() {
+      const main = document.getElementById('main-content');
+      document.getElementById('xp-counter').textContent = `${state.xp} XP`;
+      document.getElementById('streak-counter').textContent = `${state.streak} d`;
+
+      if (state.currentScreen === 'home') {
+        main.innerHTML = `
+          <div class="space-y-4">
+            <div onclick="startDuel()" class="p-4 rounded-2xl bg-gradient-to-r from-obsidian-card to-chem-violet/20 border border-neon-cyan/40 cursor-pointer hover:border-neon-cyan transition-all">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded bg-neon-cyan text-obsidian-bg">En Vivo</span>
+                  <h2 class="font-extrabold text-lg text-white mt-1">Duelo Rápido 1v1</h2>
+                  <p class="text-xs text-slate-300">${TOPIC.ui.duelDescription}</p>
+                  <span class="text-xs font-bold text-neon-cyan block mt-2">¡Batallar Ahora! →</span>
+                </div>
+                <div class="text-3xl">⚔️</div>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-400 block mb-2">${TOPIC.ui.filterLabel}</label>
+              ${renderFilterButtons()}
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <h3 class="font-bold text-xs text-slate-300">Niveles Progresivos</h3>
+              ${renderLevelCards()}
+            </div>
+          </div>
+        `;
+      } else if (state.currentScreen === 'quiz') {
+        const q = state.activeQuiz.questions[state.activeQuiz.currentIndex];
+        const isAnswered = state.activeQuiz.answered;
+        main.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <button onclick="navigate('home')" class="font-semibold text-white">← Salir</button>
+              <span class="font-bold">Pregunta ${state.activeQuiz.currentIndex + 1} de ${state.activeQuiz.questions.length}</span>
+              <span class="font-mono font-bold text-neon-cyan px-2 py-0.5 rounded bg-obsidian-surface">${state.quizTimer}s</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono font-bold text-neon-cyan px-2 py-0.5 rounded bg-neon-cyan/15">${q.formula}</span>
+                <span class="text-xs text-slate-400 font-semibold">${q.name}</span>
+              </div>
+              <p class="font-bold text-white text-base leading-snug">${q.question}</p>
+              ${q.equation ? `<div class="p-2 rounded bg-obsidian-surface text-xs font-mono text-chem-violet">${q.equation}</div>` : ''}
+            </div>
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                let cls = "bg-obsidian-card border-obsidian-border text-slate-200";
+                if (isAnswered) {
+                  if (idx === q.correct) cls = "bg-chem-emerald/20 border-chem-emerald text-white";
+                  else if (idx === state.activeQuiz.selectedIdx) cls = "bg-chem-crimson/20 border-chem-crimson text-white";
+                }
+                return `<button onclick="${!isAnswered ? `answerQuiz(${idx})` : ''}" class="w-full text-left p-3 rounded-xl border text-xs font-medium ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="p-3 rounded-xl bg-obsidian-card border ${state.activeQuiz.selectedIdx === q.correct ? 'border-chem-emerald' : 'border-chem-crimson'} text-xs space-y-1">
+                <p class="font-bold text-white">${state.activeQuiz.selectedIdx === q.correct ? '✅ ¡Correcto!' : '❌ Incorrecto'}</p>
+                <p class="text-slate-300">${q.explanation}</p>
+                ${q.fact ? `<p class="text-chem-amber pt-1 text-[11px]">💡 ${q.fact}</p>` : ''}
+              </div>
+              <button onclick="nextQuizQuestion()" class="w-full py-3 rounded-xl bg-neon-cyan text-obsidian-bg font-bold text-sm">Continuar →</button>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.currentScreen === 'duel') {
+        const d = state.duelState;
+        const q = d.questions[d.round];
+        main.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-3 rounded-2xl bg-obsidian-card border border-obsidian-border flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-neon-cyan/20 text-neon-cyan font-bold flex items-center justify-center">Tú</div><span class="font-black text-neon-cyan text-sm">${d.userScore}</span></div>
+              <span class="font-mono font-bold text-chem-amber px-2 py-0.5 rounded bg-obsidian-surface">${d.timeLeft}s</span>
+              <div class="flex items-center gap-2"><span class="font-black text-chem-violet text-sm">${d.oppScore}</span><div class="w-8 h-8 rounded-full bg-chem-violet/20 text-chem-violet font-bold flex items-center justify-center">🤖</div></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="usePowerUp('fifty')" ${d.fiftyUsed || d.answered ? 'disabled' : ''} class="p-2 rounded-xl border text-xs font-bold ${d.fiftyUsed ? 'opacity-40' : 'border-neon-cyan/40 text-neon-cyan'}">⚗️ 50/50</button>
+              <button onclick="usePowerUp('time')" ${d.timerUsed || d.answered ? 'disabled' : ''} class="p-2 rounded-xl border text-xs font-bold ${d.timerUsed ? 'opacity-40' : 'border-chem-amber/40 text-chem-amber'}">⏳ +5s</button>
+              <button onclick="usePowerUp('spectro')" ${d.spectroUsed || d.answered ? 'disabled' : ''} class="p-2 rounded-xl border text-xs font-bold ${d.spectroUsed ? 'opacity-40' : 'border-chem-violet/40 text-chem-violet'}">🔬 Pista</button>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian-card border border-obsidian-border space-y-1">
+              <span class="font-mono text-neon-cyan text-xs font-bold">${q.formula} • ${q.name}</span>
+              <p class="font-bold text-white text-sm">${q.question}</p>
+            </div>
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                if ((d.hidden || []).includes(idx) && !d.answered) {
+                  return `<button disabled class="w-full text-left p-3 rounded-xl border text-xs font-medium bg-obsidian-card border-obsidian-border text-slate-600 line-through opacity-40">${opt}</button>`;
+                }
+                let cls = "bg-obsidian-card border-obsidian-border text-slate-200";
+                if (d.answered) {
+                  if (idx === q.correct) cls = "bg-chem-emerald/20 border-chem-emerald text-white";
+                  else if (idx === d.userChoice) cls = "bg-chem-crimson/20 border-chem-crimson text-white";
+                }
+                return `<button onclick="${!d.answered ? `submitDuel(${idx})` : ''}" class="w-full text-left p-3 rounded-xl border text-xs font-medium ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${d.answered ? `<button onclick="nextDuel()" class="w-full py-3 rounded-xl bg-chem-violet text-white font-bold text-sm">Siguiente Ronda →</button>` : ''}
+          </div>
+        `;
+      } else if (state.currentScreen === 'create') {
+        main.innerHTML = `
+          <div class="space-y-3">
+            <h2 class="font-extrabold text-base text-white">${TOPIC.ui.createTitle}</h2>
+            <form onsubmit="saveCustomQuiz(event)" class="space-y-2.5 text-xs">
+              <input id="cq-name" required placeholder="${TOPIC.ui.placeholderName}" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-3 text-white outline-none">
+              <input id="cq-formula" required placeholder="${TOPIC.ui.placeholderTag}" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-3 text-white font-mono outline-none">
+              <input id="cq-q" required placeholder="Enunciado de la pregunta" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-3 text-white outline-none">
+              <input id="cq-opt1" required placeholder="Opción A (Respuesta Correcta)" class="w-full bg-obsidian-card border border-chem-emerald/50 rounded-xl p-2.5 text-white outline-none">
+              <input id="cq-opt2" required placeholder="Opción B" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-2.5 text-white outline-none">
+              <input id="cq-opt3" required placeholder="Opción C" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-2.5 text-white outline-none">
+              <input id="cq-opt4" required placeholder="Opción D" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-2.5 text-white outline-none">
+              <textarea id="cq-exp" required placeholder="${TOPIC.ui.placeholderExplanation}" rows="2" class="w-full bg-obsidian-card border border-obsidian-border rounded-xl p-3 text-white outline-none"></textarea>
+              <button type="submit" class="w-full py-3 rounded-xl bg-neon-cyan text-obsidian-bg font-bold text-sm">Guardar Cuestionario</button>
+            </form>
+          </div>
+        `;
+      } else if (state.currentScreen === 'stats') {
+        main.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-obsidian-card border border-obsidian-border flex items-center justify-between">
+              <div><h3 class="font-extrabold text-white text-sm">${TOPIC.ui.statsTitle}</h3><span class="text-xs text-slate-400">${TOPIC.ui.statsSubtitle}</span></div>
+              <span class="text-xs font-bold text-chem-violet">${state.xp} XP</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="p-3 rounded-xl bg-obsidian-card border border-chem-emerald/40"><span class="text-xs text-slate-400 block">Precisión</span><span class="text-lg font-black text-chem-emerald">88%</span></div>
+              <div class="p-3 rounded-xl bg-obsidian-card border border-chem-amber/40"><span class="text-xs text-slate-400 block">Racha</span><span class="text-lg font-black text-chem-amber">${state.streak} d</span></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian-card border border-obsidian-border space-y-2 text-xs">
+              <h4 class="font-bold text-slate-300">Dominio</h4>
+              ${renderMasteryBars()}
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian-card border border-obsidian-border space-y-1">
+              <h4 class="font-bold text-xs text-slate-300">${TOPIC.ui.masteredLabel} (${state.masteredCompounds.length})</h4>
+              <div class="flex flex-wrap gap-1.5 pt-1">${state.masteredCompounds.map(c => `<span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-chem-emerald/15 border border-chem-emerald/40 text-chem-emerald">✓ ${c}</span>`).join('')}</div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentScreen === 'ranking') {
+        main.innerHTML = `
+          <div class="space-y-3">
+            <h2 class="font-extrabold text-base text-white">Clasificación Mundial</h2>
+            <div class="space-y-2 text-xs">${renderRankingRows()}</div>
+          </div>
+        `;
+      }
+    }
+
+    function setFilter(cat) { state.categoryFilter = cat; renderScreen(); }
+
+    function startQuiz(lvl) {
+      let pool = TOPIC.questions.filter(q => q.level === lvl);
+      if (state.categoryFilter !== 'ALL') {
+        const filtered = pool.filter(q => q.type === state.categoryFilter);
+        if (filtered.length > 0) pool = filtered;
+      }
+      state.activeQuiz = { questions: pool, currentIndex: 0, selectedIdx: null, answered: false };
+      state.currentScreen = 'quiz';
+      state.quizTimer = 25;
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        state.quizTimer--;
+        renderScreen();
+        if (state.quizTimer <= 0) {
+          clearInterval(state.timerInterval);
+          if (!state.activeQuiz.answered) answerQuiz(-1);
+        }
+      }, 1000);
+      renderScreen();
+    }
+
+    function answerQuiz(idx) {
+      clearInterval(state.timerInterval);
+      state.activeQuiz.selectedIdx = idx;
+      state.activeQuiz.answered = true;
+      const q = state.activeQuiz.questions[state.activeQuiz.currentIndex];
+      if (idx === q.correct) {
+        state.xp += q.xp;
+        store.set('xp', state.xp);
+        if (!state.masteredCompounds.includes(q.formula)) {
+          state.masteredCompounds.push(q.formula);
+          store.set('mastered', JSON.stringify(state.masteredCompounds));
+        }
+      }
+      renderScreen();
+    }
+
+    function nextQuizQuestion() {
+      if (state.activeQuiz.currentIndex + 1 < state.activeQuiz.questions.length) {
+        state.activeQuiz.currentIndex++;
+        state.activeQuiz.answered = false;
+        state.activeQuiz.selectedIdx = null;
+        renderScreen();
+        state.quizTimer = 25;
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          state.quizTimer--;
+          renderScreen();
+          if (state.quizTimer <= 0) {
+            clearInterval(state.timerInterval);
+            if (!state.activeQuiz.answered) answerQuiz(-1);
+          }
+        }, 1000);
+      } else {
+        notify("¡Cuestionario completado!");
+        navigate('home');
+      }
+    }
+
+    function startDuel() {
+      state.duelState = {
+        active: true, timeLeft: 12, userScore: 0, oppScore: 0, round: 0,
+        fiftyUsed: false, timerUsed: false, spectroUsed: false, hidden: [],
+        questions: TOPIC.questions.slice().sort(() => 0.5 - Math.random()).slice(0, 3),
+        userChoice: null, answered: false
+      };
+      state.currentScreen = 'duel';
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        state.duelState.timeLeft--;
+        renderScreen();
+        if (state.duelState.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          if (!state.duelState.answered) submitDuel(-1);
+        }
+      }, 1000);
+      renderScreen();
+    }
+
+    function usePowerUp(p) {
+      const d = state.duelState;
+      const q = d.questions[d.round];
+      if (p === 'fifty') {
+        d.fiftyUsed = true;
+        d.hidden = q.options.map((_, i) => i).filter(i => i !== q.correct).sort(() => 0.5 - Math.random()).slice(0, 2);
+      }
+      if (p === 'time') { d.timerUsed = true; d.timeLeft += 5; }
+      if (p === 'spectro') { d.spectroUsed = true; notify("Pista: " + (q.fact || "sin pista disponible.")); }
+      renderScreen();
+    }
+
+    function submitDuel(choice) {
+      clearInterval(state.timerInterval);
+      const d = state.duelState;
+      d.answered = true;
+      d.userChoice = choice;
+      if (choice === d.questions[d.round].correct) d.userScore += 100 + (d.timeLeft * 5);
+      if (Math.random() > 0.35) d.oppScore += 110;
+      renderScreen();
+    }
+
+    function nextDuel() {
+      const d = state.duelState;
+      if (d.round + 1 < d.questions.length) {
+        d.round++;
+        d.answered = false;
+        d.userChoice = null;
+        d.hidden = [];
+        d.timeLeft = 12;
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          d.timeLeft--;
+          renderScreen();
+          if (d.timeLeft <= 0) { clearInterval(state.timerInterval); if (!d.answered) submitDuel(-1); }
+        }, 1000);
+        renderScreen();
+      } else {
+        const won = d.userScore >= d.oppScore;
+        state.xp += won ? 150 : 60;
+        store.set('xp', state.xp);
+        notify(won ? "🏆 ¡Victoria en el Duelo! +150 XP" : "¡Fin del duelo! +60 XP");
+        navigate('home');
+      }
+    }
+
+    function saveCustomQuiz(e) {
+      e.preventDefault();
+      const defaultCategory = TOPIC.categories[0].key;
+      const defaultLevel = (TOPIC.levels[1] || TOPIC.levels[0]).level;
+      const newQ = {
+        name: document.getElementById('cq-name').value,
+        formula: document.getElementById('cq-formula').value,
+        type: defaultCategory, level: defaultLevel, xp: 50,
+        question: document.getElementById('cq-q').value,
+        options: [document.getElementById('cq-opt1').value, document.getElementById('cq-opt2').value, document.getElementById('cq-opt3').value, document.getElementById('cq-opt4').value],
+        correct: 0, explanation: document.getElementById('cq-exp').value, fact: "Pregunta personalizada creada por el usuario."
+      };
+      TOPIC.questions.push(newQ);
+      state.xp += 50;
+      store.set('xp', state.xp);
+      notify("¡Pregunta guardada y +50 XP acreditados!");
+      navigate('home');
+    }
+
+    applyBranding();
+    navigate('home');
+  </script>
+</body>
+</html>
