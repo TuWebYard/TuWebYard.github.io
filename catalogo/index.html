@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo QuizMaster</title>
+<meta name="claude:search" content="Página de venta de QuizMaster, apps de trivia para estudiar cualquier materia. Se prueba una demo jugable dentro de un teléfono, cambiando entre Química, Historia dominicana y Biología celular, se comparan tres paquetes con precios y se arma un mensaje de pedido para copiar. Diseño de hoja de respuestas de examen, con tinta bermellón y burbujas rellenas a lápiz. También: portafolio, landing page, catálogo, tabla de precios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sales page for students and teachers: direct, warm, concrete
+   IDEA a printed exam answer sheet: vermilion print, numbered rows, bubbles filled in pencil
+   PICTURE a phone running the live quiz demo, its subject switcher a row of answer bubbles
+   COLOUR white paper and pale vermilion tint, vermilion print #d4361b, graphite pencil #2a2a2f; night #141416 with #ff6b4f
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT laptop: phone left, title and answer sheet right, ending together; phone: title, phone, sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--paper:light-dark(#ffffff,#1c1c1f);--ink:light-dark(#1f1f22,#ecebe8);--muted:light-dark(#55555b,#a9a9ae);--print:light-dark(#d4361b,#ff6b4f);--onprint:light-dark(#ffffff,#141416);--tint:light-dark(#fde7e0,#231815);--rule:light-dark(#f0b3a3,#4d2c23);--pencil:light-dark(#2a2a2f,#e6e6ea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,40px)}
+h3{font-size:22px;letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--print);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--print);padding-block:10px}
+.topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 24px/1 "Barlow Condensed",Barlow,sans-serif;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-weight:600}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--print)}
+.bub{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border:1.5px solid var(--print);border-radius:50%;color:var(--print);font:700 13px/1 Barlow,system-ui,sans-serif;background:var(--paper)}
+.bub.on,[aria-pressed=true] .bub,.opt:has(input:checked) .bub{background:radial-gradient(circle at 38% 35%,color-mix(in srgb,var(--pencil) 72%,var(--bg)),var(--pencil) 68%);border-color:var(--pencil);color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid var(--print);border-radius:6px;background:var(--print);color:var(--onprint);font:700 16px/1 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--print) 86%,var(--ink))}
+.btn.ghost{background:transparent;color:var(--print)}
+.btn.ghost:hover{background:var(--tint)}
+.hero-band{background:var(--tint)}
+.hero{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"phone head" "phone sheet";gap:28px clamp(32px,5vw,72px)}
+.head{grid-area:head;display:grid;gap:14px;align-content:start}
+.lede{font-size:17px;max-width:34em}
+.phonefig{grid-area:phone;margin:0;display:grid;gap:14px;justify-items:center}
+.switch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.switch button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border:1.5px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1 Barlow,system-ui,sans-serif;cursor:pointer}
+.switch button:hover{border-color:var(--print)}
+.switch button[aria-pressed=true]{border-color:var(--pencil)}
+.phone{width:min(100%,380px);height:660px;padding:12px;border-radius:46px;background:linear-gradient(160deg,#44444b,#17171b 55%);box-shadow:inset 0 0 0 2px #55555e,0 16px 0 -8px color-mix(in srgb,var(--print) 30%,transparent)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:34px;background:#090d16}
+.phonefig figcaption{font-size:14px;color:var(--muted);text-align:center}
+.sheet{grid-area:sheet;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--print);border-radius:6px}
+.sheethead{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--print);color:var(--onprint);font:700 17px/1.2 "Barlow Condensed",Barlow,sans-serif}
+.rows{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+.rows li{flex:1;display:grid;grid-template-columns:20px 28px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--rule)}
+.rows li:first-child{border-top:0}
+.rows .n{color:var(--print);font-weight:700;font-variant-numeric:tabular-nums;padding-top:3px;text-align:right}
+.rows b{display:block;font-size:17px}
+.rows span:not(.bub){color:var(--muted);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding:18px;border-top:2px solid var(--print)}
+.from{margin-left:auto;color:var(--muted)}
+.from b{font:800 26px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--ink);white-space:nowrap}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps li{position:relative;display:grid;gap:10px;align-content:start}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:31px;left:76px;right:-24px;height:2px;background:var(--print)}
+.num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--print);color:var(--print);background:var(--bg);font:800 30px/1 "Barlow Condensed",Barlow,sans-serif}
+.steps p{max-width:32em}
+.sub{color:var(--muted);margin-top:10px;max-width:44em}
+.scroll{overflow-x:auto;margin-top:24px}
+.grid{width:100%;border-collapse:collapse}
+.grid th,.grid td{padding:14px 12px;border-bottom:1px solid var(--rule);text-align:center;vertical-align:middle}
+.grid thead th{vertical-align:bottom;border-bottom:2px solid var(--print)}
+.grid tbody th{text-align:left;font-weight:600;min-width:9em}
+.grid td{white-space:nowrap}
+.grid .rec{background:var(--tint)}
+.pn{display:block;font:800 22px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.pp{display:block;margin-top:4px;font:800 clamp(20px,3vw,30px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--print);white-space:nowrap}
+.tag{display:inline-block;margin-top:8px;padding:2px 8px;border:1.5px solid var(--print);border-radius:999px;color:var(--print);font-size:13px;font-weight:600}
+.order-band{background:var(--tint)}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"ohead ticket" "form ticket";gap:20px clamp(32px,5vw,72px);align-items:start}
+.ohead{grid-area:ohead;display:grid;gap:10px}
+.small{font-size:14px;color:var(--muted)}
+.form{grid-area:form;display:grid;gap:8px}
+.lab{font-weight:600;font-size:15px;margin-top:10px;display:flex;justify-content:space-between;gap:12px}
+.lab output{font-weight:700;color:var(--print);font-variant-numeric:tabular-nums}
+.form input:not([type=range]):not([type=radio]),.form textarea{width:100%;padding:10px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+.form textarea{resize:vertical}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--pencil);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--pencil)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--rule)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--pencil);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--pencil)}
+fieldset{border:0;margin:10px 0 0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);font-weight:600;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt small{margin-left:auto;font-size:15px;color:var(--muted);white-space:nowrap}
+.opt .lim{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.opt:has(input:checked){border-color:var(--pencil)}
+.opt:has(input:focus-visible){outline:3px solid var(--print);outline-offset:2px}
+.ticket{grid-area:ticket;position:sticky;top:88px;background:var(--paper);border:2px solid var(--print);border-radius:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px;border-bottom:1px dashed var(--rule)}
+.total b{font:800 clamp(44px,6vw,60px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--print);white-space:nowrap}
+.aviso{padding:14px 18px 0;font-size:15px}
+.aviso[data-tipo=warn]{color:var(--print);font-weight:600}
+.aviso:empty{display:none}
+.ticket pre{margin:14px 18px;padding:14px;border-radius:6px;background:var(--tint);font:15px/1.5 Barlow,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.contacto{padding:0 18px 18px;font-size:15px;white-space:pre-line}
+.foot{background:var(--print);color:var(--onprint)}
+.footin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.foot .brand{font-size:28px}
+.foot .bub{border-color:var(--onprint);background:var(--onprint)}
+.foot p{white-space:pre-line}
+@media(prefers-reduced-motion:no-preference){.bub{transition:background .18s,border-color .18s}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "phone" "sheet"}.order{grid-template-columns:minmax(0,1fr);grid-template-areas:"ohead" "form" "ticket"}.ticket{position:static}}
+@media(max-width:640px){.phone{height:620px}.steps{grid-template-columns:minmax(0,1fr);gap:24px}.steps li{grid-template-columns:64px minmax(0,1fr);column-gap:16px}.steps li>:not(.num){grid-column:2}.steps li .num{grid-row:1/span 2}.steps li:not(:last-child)::after{top:72px;bottom:-20px;left:31px;right:auto;width:2px;height:auto}.grid{font-size:13px}.grid th,.grid td{padding:10px 4px}.grid tbody th{min-width:6.5em}.pn{font-size:18px}.pp{font-size:18px}.tag{padding:1px 5px}.grid .btn{padding:8px 12px;font-size:15px}.from{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap topin">
+    <a class="brand" href="#demo"><span class="bub on" aria-hidden="true"></span>QuizMaster</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#como">Cómo funciona</a>
+      <a href="#paquetes">Paquetes</a>
+      <a class="btn" href="#pedido">Pedir mi app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="demo" class="band hero-band">
+  <div class="wrap hero">
+    <div class="head">
+      <h1>Tu materia, convertida en un juego de preguntas</h1>
+      <p class="lede">Apps de trivia para estudiar: me pasas el temario y recibes un enlace que tu grupo abre en cualquier celular. Prueba una aquí mismo.</p>
+    </div>
+    <figure class="phonefig">
+      <div id="switch" class="switch" role="group" aria-label="Elige una materia de ejemplo"></div>
+      <div class="phone"><iframe id="demo-frame" title="Demo jugable de QuizMaster" src="demos/quimica.html"></iframe></div>
+      <figcaption>Demo jugable: responde, abre un duelo o mira tu progreso.</figcaption>
+    </figure>
+    <div class="sheet">
+      <div class="sheethead"><span>Hoja de respuestas</span><span>Qué recibes</span></div>
+      <ol class="rows">
+        <li><span class="n">1</span><span class="bub on" aria-hidden="true"></span><div><b>Un enlace, sin instalar nada</b><span>Abre en Android, iPhone o computadora y se comparte por WhatsApp.</span></div></li>
+        <li><span class="n">2</span><span class="bub on" aria-hidden="true"></span><div><b>Preguntas de tu materia</b><span>Cada respuesta trae su explicación, para aprender mientras juegas.</span></div></li>
+        <li><span class="n">3</span><span class="bub on" aria-hidden="true"></span><div><b>Niveles y temas</b><span>De básico a avanzado, con filtro por unidad o época.</span></div></li>
+        <li><span class="n">4</span><span class="bub on" aria-hidden="true"></span><div><b>Duelo 1v1 contra el reloj</b><span>Rondas de 12 segundos con comodines 50/50, tiempo extra y pista.</span></div></li>
+        <li><span class="n">5</span><span class="bub on" aria-hidden="true"></span><div><b>Progreso guardado</b><span>XP, racha y temas dominados en el teléfono de cada estudiante.</span></div></li>
+      </ol>
+      <div class="cta">
+        <a class="btn" href="#pedido">Pedir mi app</a>
+        <a class="btn ghost" href="#paquetes">Ver paquetes</a>
+        <p class="from">Desde <b id="desde">RD$1,500</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="band">
+  <div class="wrap">
+    <h2>De tu temario a un enlace en tres pasos</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Me mandas el temario</h3><p>Fotos de tus apuntes, el programa del curso o tus propias preguntas. Dime también cuándo es el examen.</p></li>
+      <li><span class="num">2</span><h3>Armo tu app</h3><p>Redacto las preguntas con su explicación, las ordeno por nivel y le pongo el nombre de tu materia. La revisas antes de recibirla.</p></li>
+      <li><span class="num">3</span><h3>Recibes el enlace</h3><p>Lo compartes con tu grupo; cada quien juega desde su celular y guarda su propio progreso.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="paquetes" class="band">
+  <div class="wrap">
+    <h2>Pagas según cuántas preguntas necesitas</h2>
+    <p class="sub">Precios en pesos dominicanos, pago único por app. Todas incluyen duelo, progreso y ranking.</p>
+    <div class="scroll"><table id="tabla" class="grid"></table></div>
+  </div>
+</section>
+
+<section id="pedido" class="band order-band">
+  <div class="wrap order">
+    <div class="ohead">
+      <h2>Pide tu app</h2>
+      <p>Llena los datos y copia el mensaje. Te respondo con la confirmación y la fecha de entrega.</p>
+      <p class="small">Los datos ya escritos son un ejemplo; cámbialos por los tuyos.</p>
+    </div>
+    <form id="f" class="form">
+      <label class="lab" for="f-materia">Materia</label>
+      <input id="f-materia" value="Anatomía I" autocomplete="off">
+      <label class="lab" for="f-n">Número de preguntas <output id="f-nout" for="f-n">80</output></label>
+      <input id="f-n" type="range" min="20" max="250" step="10" value="80">
+      <fieldset><legend>Paquete</legend><div id="f-paq" style="display:grid;gap:8px"></div></fieldset>
+      <label class="lab" for="f-fecha">Fecha del examen</label>
+      <input id="f-fecha" type="date">
+      <label class="lab" for="f-notas">Notas</label>
+      <textarea id="f-notas" rows="3">Primer parcial: huesos y articulaciones del miembro superior.</textarea>
+    </form>
+    <div class="ticket" aria-live="polite">
+      <div class="sheethead"><span>Tu pedido</span><span id="t-paq">Estándar</span></div>
+      <div class="total"><span>Total</span><b id="t-precio">RD$3,000</b></div>
+      <p id="t-aviso" class="aviso"></p>
+      <pre id="t-msg"></pre>
+      <div class="acts">
+        <button id="copiar" class="btn" type="button">Copiar mensaje</button>
+        <a id="wa" class="btn ghost" hidden>Enviar por WhatsApp</a>
+      </div>
+      <p id="t-contacto" class="contacto" hidden></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap footin">
+    <span class="brand"><span class="bub" aria-hidden="true"></span>QuizMaster</span>
+    <p>Apps de trivia para estudiar cualquier materia.</p>
+    <p id="f-contacto" hidden></p>
+  </div>
+</footer>
+
+<script>
+{
+  const CONTACTO = { whatsapp: '', instagram: '' };
+  const PAQUETES = [
+    { id: 'basico', nombre: 'Básico', precio: 1500, max: 40, temas: 2, niveles: 2, marca: false, cambios: '1 ronda', entrega: 2 },
+    { id: 'estandar', nombre: 'Estándar', precio: 3000, max: 100, temas: 3, niveles: 3, marca: true, cambios: '2 rondas', entrega: 4, recomendado: true },
+    { id: 'curso', nombre: 'Curso completo', precio: 6000, max: 250, temas: 4, niveles: 4, marca: true, cambios: '1 mes', entrega: 7 }
+  ];
+  const FILAS = [
+    ['Preguntas con explicación', p => `hasta ${p.max}`],
+    ['Temas o unidades', p => p.temas],
+    ['Niveles de dificultad', p => p.niveles],
+    ['Duelo, progreso y ranking', () => true],
+    ['Nombre y colores propios', p => p.marca],
+    ['Cambios tras la entrega', p => p.cambios],
+    ['Entrega', p => `${p.entrega} días`]
+  ];
+  const DEMOS = [
+    { letra: 'A', nombre: 'Química', src: 'demos/quimica.html' },
+    { letra: 'B', nombre: 'Historia dominicana', src: 'demos/historia.html' },
+    { letra: 'C', nombre: 'Biología celular', src: 'demos/biologia.html' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const rd = n => 'RD$' + n.toLocaleString('en-US');
+  const bub = (on, label) => `<span class="bub${on ? ' on' : ''}" role="img" aria-label="${label}"></span>`;
+  const porId = id => PAQUETES.find(p => p.id === id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const sw = $('switch');
+  const frame = $('demo-frame');
+  sw.innerHTML = DEMOS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="bub">${d.letra}</span>${d.nombre}</button>`).join('');
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    frame.src = DEMOS[+b.dataset.i].src;
+    for (const x of sw.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+  });
+
+  $('desde').textContent = rd(Math.min(...PAQUETES.map(p => p.precio)));
+
+  const rec = p => p.recomendado ? ' class="rec"' : '';
+  $('tabla').innerHTML = `
+    <thead><tr><th scope="col"><span class="sr">Característica</span></th>${PAQUETES.map(p => `<th scope="col"${rec(p)}><span class="pn">${p.nombre}</span><span class="pp">${rd(p.precio)}</span>${p.recomendado ? '<span class="tag">Recomendado</span>' : ''}</th>`).join('')}</tr></thead>
+    <tbody>${FILAS.map(([label, val]) => `<tr><th scope="row">${label}</th>${PAQUETES.map(p => {
+      const v = val(p);
+      return `<td${rec(p)}>${typeof v === 'boolean' ? bub(v, v ? 'Incluido' : 'No incluido') : v}</td>`;
+    }).join('')}</tr>`).join('')}
+    <tr><th scope="row"><span class="sr">Elegir paquete</span></th>${PAQUETES.map(p => `<td${rec(p)}><button type="button" class="btn${p.recomendado ? '' : ' ghost'}" data-paq="${p.id}">Elegir</button></td>`).join('')}</tr></tbody>`;
+
+  let paq = 'estandar';
+  $('f-paq').innerHTML = PAQUETES.map(p => `<label class="opt"><input type="radio" name="paq" value="${p.id}"><span class="bub" aria-hidden="true"></span><span>${p.nombre}<span class="lim">hasta ${p.max} preguntas</span></span><small>${rd(p.precio)}</small></label>`).join('');
+
+  const num = CONTACTO.whatsapp.replace(/\D/g, '');
+  const contacto = [
+    num ? `WhatsApp: ${CONTACTO.whatsapp}` : '',
+    CONTACTO.instagram ? `Instagram: @${CONTACTO.instagram.replace(/^@/, '')}` : ''
+  ].filter(Boolean).join('\n');
+  if (contacto) {
+    for (const el of [$('t-contacto'), $('f-contacto')]) { el.textContent = contacto; el.hidden = false; }
+  }
+
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const enDosSemanas = new Date(hoy);
+  enDosSemanas.setDate(hoy.getDate() + 14);
+  const pad = n => String(n).padStart(2, '0');
+  $('f-fecha').value = `${enDosSemanas.getFullYear()}-${pad(enDosSemanas.getMonth() + 1)}-${pad(enDosSemanas.getDate())}`;
+
+  function actualizar() {
+    const p = porId(paq);
+    const n = +$('f-n').value;
+    $('f-nout').textContent = n;
+    for (const r of document.querySelectorAll('input[name=paq]')) r.checked = r.value === paq;
+
+    let fechaTxt = 'sin fecha definida';
+    let aviso = '';
+    let tipo = 'ok';
+    if ($('f-fecha').value) {
+      const [y, m, d] = $('f-fecha').value.split('-').map(Number);
+      const examen = new Date(y, m - 1, d);
+      fechaTxt = examen.toLocaleDateString('es-DO', { day: 'numeric', month: 'long', year: 'numeric' });
+      const dias = Math.round((examen - hoy) / 86400000);
+      if (dias < 0) { aviso = 'Esa fecha ya pasó; revisa la fecha del examen.'; tipo = 'warn'; }
+      else if (dias < p.entrega) { aviso = `Tu examen es en ${dias} ${dias === 1 ? 'día' : 'días'} y este paquete se entrega en ${p.entrega}. Escríbeme para ver si se puede adelantar.`; tipo = 'warn'; }
+      else aviso = `Llega a tiempo: se entrega en ${p.entrega} días y tu examen es en ${dias}.`;
+    }
+    if (n > p.max) { aviso = `El paquete ${p.nombre} llega hasta ${p.max} preguntas; para ${n} elige uno mayor.`; tipo = 'warn'; }
+
+    const materia = $('f-materia').value.trim() || 'sin indicar';
+    const notas = $('f-notas').value.trim();
+    const msg = [
+      'Hola, quiero una app de QuizMaster.',
+      `Materia: ${materia}`,
+      `Preguntas: ${n}`,
+      `Paquete: ${p.nombre} (${rd(p.precio)})`,
+      `Examen: ${fechaTxt}`,
+      notas ? `Notas: ${notas}` : ''
+    ].filter(Boolean).join('\n');
+
+    $('t-paq').textContent = p.nombre;
+    $('t-precio').textContent = rd(p.precio);
+    $('t-aviso').textContent = aviso;
+    $('t-aviso').dataset.tipo = tipo;
+    $('t-msg').textContent = msg;
+    if (num) {
+      $('wa').href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      $('wa').hidden = false;
+    }
+  }
+
+  function elegir(id) { paq = id; actualizar(); }
+
+  $('f-n').addEventListener('input', () => {
+    const n = +$('f-n').value;
+    if (porId(paq).max < n) elegir(PAQUETES.find(p => p.max >= n).id);
+    else actualizar();
+  });
+  $('f-paq').addEventListener('change', e => elegir(e.target.value));
+  for (const id of ['f-materia', 'f-fecha', 'f-notas']) $(id).addEventListener('input', actualizar);
+  $('f').addEventListener('submit', e => e.preventDefault());
+
+  $('tabla').addEventListener('click', e => {
+    const b = e.target.closest('[data-paq]');
+    if (!b) return;
+    elegir(b.dataset.paq);
+    $('pedido').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+
+  $('copiar').addEventListener('click', async () => {
+    const b = $('copiar');
+    try {
+      await navigator.clipboard.writeText($('t-msg').textContent);
+      b.textContent = 'Copiado';
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents($('t-msg'));
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      b.textContent = 'Texto seleccionado: cópialo';
+    }
+    setTimeout(() => { b.textContent = 'Copiar mensaje'; }, 2200);
+  });
+
+  actualizar();
+}
+</script>
+</body>
+</html>

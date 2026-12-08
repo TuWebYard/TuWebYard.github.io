@@ -46,6 +46,7 @@
 
     <!-- Main -->
     <main id="main-content" class="flex-1 p-4 pb-24 overflow-y-auto hide-scrollbar"></main>
+    <div id="toast" role="status" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-xs p-3 rounded-xl bg-obsidian-card border border-neon-cyan/60 text-xs text-white shadow-2xl"></div>
 
     <!-- Navigation -->
     <nav class="fixed bottom-0 w-full max-w-md bg-obsidian-surface/95 border-t border-obsidian-border/80 backdrop-blur py-2 px-3 z-50 flex items-center justify-around">
@@ -86,8 +87,10 @@
          una fecha, un término, lo que tenga sentido para el tema).
        - "type" debe coincidir con la "key" de una categoría en TOPIC.categories.
        - "level" debe coincidir con un "level" definido en TOPIC.levels.
+       - "storageKey" separa el progreso guardado de cada tema; usa uno distinto por app.
        ============================================================================ */
     const TOPIC = {
+      storageKey: "qm",
       pageTitle: "QuizMaster - Trivia de Química Orgánica & Inorgánica",
       appName: "QuizMaster",
       badge: "QM",
@@ -179,15 +182,34 @@
       ]
     };
 
+    // localStorage puede no existir o lanzar error en iframes con sandbox.
+    const store = {
+      get(key, fallback) {
+        try { const v = localStorage.getItem(`${TOPIC.storageKey}_${key}`); return v === null ? fallback : v; } catch { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(`${TOPIC.storageKey}_${key}`, value); } catch {}
+      }
+    };
+
+    let toastTimer;
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
     const state = {
-      xp: parseInt(localStorage.getItem('qm_xp') || '450'),
-      streak: parseInt(localStorage.getItem('qm_streak') || '3'),
+      xp: parseInt(store.get('xp', '450')),
+      streak: parseInt(store.get('streak', '3')),
       categoryFilter: 'ALL',
       currentScreen: 'home',
       activeQuiz: null,
       quizTimer: 25,
       timerInterval: null,
-      masteredCompounds: JSON.parse(localStorage.getItem('qm_mastered') || JSON.stringify(TOPIC.questions.slice(0, 2).map(q => q.formula))),
+      masteredCompounds: JSON.parse(store.get('mastered', JSON.stringify(TOPIC.questions.slice(0, 2).map(q => q.formula)))),
       duelState: { active: false, timeLeft: 12, userScore: 0, oppScore: 0, round: 0, fiftyUsed: false, timerUsed: false, spectroUsed: false, questions: [] }
     };
 
@@ -346,6 +368,9 @@
             </div>
             <div class="space-y-2">
               ${q.options.map((opt, idx) => {
+                if ((d.hidden || []).includes(idx) && !d.answered) {
+                  return `<button disabled class="w-full text-left p-3 rounded-xl border text-xs font-medium bg-obsidian-card border-obsidian-border text-slate-600 line-through opacity-40">${opt}</button>`;
+                }
                 let cls = "bg-obsidian-card border-obsidian-border text-slate-200";
                 if (d.answered) {
                   if (idx === q.correct) cls = "bg-chem-emerald/20 border-chem-emerald text-white";
@@ -435,10 +460,10 @@
       const q = state.activeQuiz.questions[state.activeQuiz.currentIndex];
       if (idx === q.correct) {
         state.xp += q.xp;
-        localStorage.setItem('qm_xp', state.xp);
+        store.set('xp', state.xp);
         if (!state.masteredCompounds.includes(q.formula)) {
           state.masteredCompounds.push(q.formula);
-          localStorage.setItem('qm_mastered', JSON.stringify(state.masteredCompounds));
+          store.set('mastered', JSON.stringify(state.masteredCompounds));
         }
       }
       renderScreen();
@@ -461,7 +486,7 @@
           }
         }, 1000);
       } else {
-        alert("¡Cuestionario completado!");
+        notify("¡Cuestionario completado!");
         navigate('home');
       }
     }
@@ -469,7 +494,7 @@
     function startDuel() {
       state.duelState = {
         active: true, timeLeft: 12, userScore: 0, oppScore: 0, round: 0,
-        fiftyUsed: false, timerUsed: false, spectroUsed: false,
+        fiftyUsed: false, timerUsed: false, spectroUsed: false, hidden: [],
         questions: TOPIC.questions.slice().sort(() => 0.5 - Math.random()).slice(0, 3),
         userChoice: null, answered: false
       };
@@ -487,9 +512,14 @@
     }
 
     function usePowerUp(p) {
-      if (p === 'fifty') { state.duelState.fiftyUsed = true; alert("Comodín 50/50: Se han descartado dos opciones."); }
-      if (p === 'time') { state.duelState.timerUsed = true; state.duelState.timeLeft += 6; }
-      if (p === 'spectro') { state.duelState.spectroUsed = true; alert("Pista: " + (state.duelState.questions[state.duelState.round].fact || "sin pista disponible.")); }
+      const d = state.duelState;
+      const q = d.questions[d.round];
+      if (p === 'fifty') {
+        d.fiftyUsed = true;
+        d.hidden = q.options.map((_, i) => i).filter(i => i !== q.correct).sort(() => 0.5 - Math.random()).slice(0, 2);
+      }
+      if (p === 'time') { d.timerUsed = true; d.timeLeft += 5; }
+      if (p === 'spectro') { d.spectroUsed = true; notify("Pista: " + (q.fact || "sin pista disponible.")); }
       renderScreen();
     }
 
@@ -509,6 +539,7 @@
         d.round++;
         d.answered = false;
         d.userChoice = null;
+        d.hidden = [];
         d.timeLeft = 12;
         clearInterval(state.timerInterval);
         state.timerInterval = setInterval(() => {
@@ -520,8 +551,8 @@
       } else {
         const won = d.userScore >= d.oppScore;
         state.xp += won ? 150 : 60;
-        localStorage.setItem('qm_xp', state.xp);
-        alert(won ? "🏆 ¡Victoria en el Duelo! +150 XP" : "¡Fin del duelo! +60 XP");
+        store.set('xp', state.xp);
+        notify(won ? "🏆 ¡Victoria en el Duelo! +150 XP" : "¡Fin del duelo! +60 XP");
         navigate('home');
       }
     }
@@ -540,8 +571,8 @@
       };
       TOPIC.questions.push(newQ);
       state.xp += 50;
-      localStorage.setItem('qm_xp', state.xp);
-      alert("¡Pregunta guardada y +50 XP acreditados!");
+      store.set('xp', state.xp);
+      notify("¡Pregunta guardada y +50 XP acreditados!");
       navigate('home');
     }
 
