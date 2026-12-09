@@ -37,7 +37,7 @@ const DATOS = {
   ],
   // Fotos del taller: pon los archivos en docs/clientes/jhonatan/fotos/ y escribe aquí [archivo, descripción]
   fotos: [],
-  url: 'https://erimardoh-alt.github.io/TuWebYa/clientes/jhonatan/',
+  url: 'https://tuwebyard.github.io/clientes/jhonatan/',
 };
 // =================================================================
 
@@ -321,7 +321,7 @@ ${D.fotos.length ? `<section id="fotos"><div class="wrap">
 <footer><div class="wrap fg">
   <div><b>${esc(nombreCompleto)}</b><br>${esc(D.eslogan)}.</div>
   <div>${D.talleres.map(t => esc(t.direccion)).join('<br>')}<br><a href="tel:${tel(D.telefono)}">${esc(D.telefono)}</a></div>
-  <div class="by">© <span id="y">${new Date().getFullYear()}</span> ${esc(D.nombre)}<br>Página hecha por <a href="https://erimardoh-alt.github.io/TuWebYa/" target="_blank" rel="noopener"><b>Tu Web Ya</b></a></div>
+  <div class="by">© <span id="y">${new Date().getFullYear()}</span> ${esc(D.nombre)}<br>Página hecha por <a href="https://tuwebyard.github.io/" target="_blank" rel="noopener"><b>Tu Web Ya</b></a></div>
 </div></footer>
 <a class="fab" id="fab" href="https://wa.me/${D.whatsapp}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${waIcon}Escríbanos</a>
 
