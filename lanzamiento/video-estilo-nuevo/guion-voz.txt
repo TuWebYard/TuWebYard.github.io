@@ -1,13 +1,8 @@
-GUION DE VOZ PARA EL VIDEO (44 segundos)
-Pega en el generador de voz solo el TEXTO PARA PEGAR. Los tiempos son para cuadrar el audio en el editor.
-
-=== TEXTO PARA PEGAR ===
-
 ¿Quieres una página así para tu negocio?
 
 Cada tipo de negocio, con su propio color.
 
-Así se ve una página real, en el celular.
+Así se vería tu página, en el celular.
 
 Tus clientes te escriben directo por WhatsApp.
 
@@ -22,15 +17,3 @@ Mira mis trabajos, y pruébalos tú mismo.
 Y desde aquí mismo me cuentas tu idea.
 
 Lo mejor: te hago la cotización gratis, sin compromiso. Escríbeme al ocho cero nueve, dos nueve dos, tres cero dos siete.
-
-=== TIEMPOS ===
-0 a 4 s      ¿Quieres una página así para tu negocio?
-4 a 8 s      Cada tipo de negocio, con su propio color.
-8 a 11 s     Así se ve una página real, en el celular.
-11 a 14 s    Tus clientes te escriben directo por WhatsApp.
-14 a 21 s    Precios claros, desde cuatro mil doscientos pesos. Y mis tres primeros clientes pagan veinte por ciento menos.
-21 a 25 s    Páginas, citas, menús, tiendas, y mucho más.
-25 a 28 s    Pagas la mitad para empezar, y el resto al final.
-28 a 32 s    Mira mis trabajos, y pruébalos tú mismo.
-32 a 35 s    Y desde aquí mismo me cuentas tu idea.
-35 a 44 s    Lo mejor: te hago la cotización gratis, sin compromiso. Escríbeme al ocho cero nueve, dos nueve dos, tres cero dos siete.
